@@ -11,11 +11,11 @@ public import ZeckendorfTwoTermSumClique
 import Mathlib.Tactic
 
 /-!
-# Non-Vacuity Witnesses and Definition Tests (`ZeckendorfTwoTermSumClique.Sanity`)
+# Hypothesis-Satisfiability Witnesses and Definition Tests (`ZeckendorfTwoTermSumClique.Sanity`)
 
 Exercises every definition exposed by `Challenge.lean` (`maxFibLoop`, `maxFibLe`,
 `zeckWeight`, `IsZeckTwoSumClique`) with affirmative and negative kernel-checked
-theorems, and provides exact `∃ …, True` non-vacuity witnesses for both
+theorems, and provides exact `∃ …, True` hypothesis-satisfiability witnesses for both
 binder-bearing compared theorems (`zeckendorf_two_term_sum_clique_bound` and
 `fibSet_sharp`; `k7_exceeds_bound` has zero leading binders).
 -/
@@ -24,7 +24,7 @@ binder-bearing compared theorems (`zeckendorf_two_term_sum_clique_bound` and
 
 namespace ZeckendorfTwoTermSumClique
 
-/-! ### Non-vacuity witnesses for binder-bearing compared theorems -/
+/-! ### Hypothesis-satisfiability witnesses for binder-bearing compared theorems -/
 
 theorem zeckendorf_two_term_sum_clique_bound_nonvacuous :
     ∃ k : ℕ, ∃ _ : 8 ≤ k, ∃ S : Finset ℕ, ∃ _ : IsZeckTwoSumClique k S, True := by

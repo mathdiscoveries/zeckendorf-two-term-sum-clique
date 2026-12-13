@@ -11,19 +11,61 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "ZeckendorfTwoTermSumClique/Sanity.lean",
+      "source_sha256": "083d4f7837175a80e823624dcec83a7597a132df05719d5427f748c96af136de",
+      "source_lines": 108,
+      "reader_sha256": "083d4f7837175a80e823624dcec83a7597a132df05719d5427f748c96af136de",
+      "reader_lines": 108,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "46ebab1d3af58c669eeab93964c1d3da903fcc43d8e064744aa1b5ae97ac1931",
+      "dossier_code_sha256": "5fbb97ebcc336c665a24212b62629f970d55a352d54d0cdcf932abd6de9def72",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "ZeckendorfTwoTermSumClique/fidelity.json",
-      "source_sha256": "562a81da647c7e38ceab612bc09d28ab277fc3f961cec9141888e4ec5bac76bb",
-      "source_lines": 157,
-      "reader_sha256": "2a8d28950ea7fd2b5e3a9583e892ba3002661eb4657ddd263c58895b6920db6f",
-      "reader_lines": 124,
+      "source_sha256": "8e345d8147c14e67f2a2cf3764ad6c5ffaf6667af262805e7a95e2afc761e193",
+      "source_lines": 161,
+      "reader_sha256": "ceceb4808146d4caac5cb534f266cd4ce2161d2d13782a98e65bbaac526c0a71",
+      "reader_lines": 125,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "ZeckendorfTwoTermSumClique/receipt.json",
-      "source_sha256": "2dd19964bf8790ccb9c4173e75fc7436b789d645cb50cb883f33b6fcb8e50ec0",
-      "source_lines": 1071,
-      "reader_sha256": "c7fb9dc46b953dcf4403dd6517907cac2bb793a50c9cd1aa806409ac55ec5937",
-      "reader_lines": 1029,
+      "source_sha256": "8918a336379072b1117cf216aecf4fd9fb80b864d199a015089a7c0b5a1d95b9",
+      "source_lines": 1135,
+      "reader_sha256": "0237620adea5ec947aa7ed6c80439a4ff5de9892cac2fd2f7caa5847c632deeb",
+      "reader_lines": 1030,
       "summary": "standalone reader metadata export"
     },
     {

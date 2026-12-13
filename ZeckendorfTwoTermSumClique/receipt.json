@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "ZeckendorfTwoTermSumClique/Verify.lean",
-  "declarations_verified": 68,
-  "axioms_stdout_sha256": "cfaa8fc73f79f82f4a7d2175d2454fc8291ee710c04f176707a98a344da35a1b",
+  "print_axioms_statements": 68,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -89,392 +88,11 @@
     },
     "errors": []
   },
-  "kernel_audit": {
-    "ok": true,
-    "theorem_types": {
-      "ZeckendorfTwoTermSumClique.maxFibLe_spec": "∀ (n : Nat),   instLENat.le 1 n →     Exists fun m =>       And (Eq (ZeckendorfTwoTermSumClique.maxFibLe n) (Nat.fib m))         (And (instLENat.le (Nat.fib m) n) (instLTNat.lt n (Nat.fib (instHAdd.hAdd m 1))))",
-      "ZeckendorfTwoTermSumClique.fibSet_sharp": "∀ (k : Nat),   instLENat.le 2 k →     Exists fun S => And (ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S) (Eq S.card (instHSub.hSub k 1))",
-      "ZeckendorfTwoTermSumClique.maxFibLoop_eq_fast": "∀ (fuel n a b : Nat),   instLENat.le (instHSub.hSub (instHAdd.hAdd n 1) b) fuel →     Eq (ZeckendorfTwoTermSumClique.maxFibLoop n a b) (ZeckendorfTwoTermSumClique.maxFibFast fuel n a b)",
-      "ZeckendorfTwoTermSumClique.zeckWeight_eq_fast": "∀ (fuel n : Nat),   instLENat.le n fuel → Eq (ZeckendorfTwoTermSumClique.zeckWeight n) (ZeckendorfTwoTermSumClique.zeckFast fuel n)",
-      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": "Exists fun S => And (ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 7 S) (Eq S.card 7)",
-      "ZeckendorfTwoTermSumClique.M001.zr_maxFibLe_fib_le": "∀ (n : Nat),   instLENat.le 1 n →     Exists fun m =>       And (Eq (ZeckendorfTwoTermSumClique.maxFibLe n) (Nat.fib m))         (instLENat.le (ZeckendorfTwoTermSumClique.maxFibLe n) n)",
-      "ZeckendorfTwoTermSumClique.M001.zr_zeckWeight_succ": "∀ (n : Nat),   Ne n 0 →     Eq (ZeckendorfTwoTermSumClique.zeckWeight n)       (instHAdd.hAdd 1         (ZeckendorfTwoTermSumClique.zeckWeight (instHSub.hSub n (ZeckendorfTwoTermSumClique.maxFibLe n))))",
-      "ZeckendorfTwoTermSumClique.M001.zr_zeckWeight_eq_zero": "∀ {n : Nat}, Eq (ZeckendorfTwoTermSumClique.zeckWeight n) 0 → Eq n 0",
-      "ZeckendorfTwoTermSumClique.M001.zr_zeckWeight_le_one": "∀ {n : Nat}, instLENat.le (ZeckendorfTwoTermSumClique.zeckWeight n) 1 → Exists fun m => Eq n (Nat.fib m)",
-      "ZeckendorfTwoTermSumClique.M001.zr_zeckWeight_le_two": "∀ {n : Nat},   instLENat.le (ZeckendorfTwoTermSumClique.zeckWeight n) 2 →     Exists fun i => Exists fun j => Eq n (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
-      "ZeckendorfTwoTermSumClique.M001.zr_clique_sum_fib": "∀ {k : Nat} {S : Finset Nat},   ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S →     ∀ {a b : Nat},       SetLike.instMembership.mem S a →         SetLike.instMembership.mem S b →           Ne a b → Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
-      "ZeckendorfTwoTermSumClique.M002.zr_weight_le_two_sum_fib": "∀ {n : Nat},   instLENat.le (ZeckendorfTwoTermSumClique.zeckWeight n) 2 →     Exists fun i => Exists fun j => Eq n (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
-      "ZeckendorfTwoTermSumClique.M002.zr_card_le_of_colouring": "∀ {k m : Nat} (c : Nat → Nat),   (∀ (a : Nat), instLTNat.lt a (Nat.fib k) → instLTNat.lt (c a) m) →     (∀ (a b : Nat),         instLTNat.lt a (Nat.fib k) →           instLTNat.lt b (Nat.fib k) →             Ne a b →               (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →                 Ne (c a) (c b)) →       ∀ {S : Finset Nat}, ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → instLENat.le S.card m",
-      "ZeckendorfTwoTermSumClique.M002.zr_fib_index_lt_ten": "∀ {i : Nat}, instLENat.le (Nat.fib i) 40 → instLTNat.lt i 10",
-      "ZeckendorfTwoTermSumClique.M002.zr_mem_W10": "∀ {i j : Nat},   instLTNat.lt i 10 →     instLTNat.lt j 10 →       List.instMembership.mem ZeckendorfTwoTermSumClique.M002.zrW10 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
-      "ZeckendorfTwoTermSumClique.M002.zrCol8Check_true": "Eq ZeckendorfTwoTermSumClique.M002.zrCol8Check Bool.true",
-      "ZeckendorfTwoTermSumClique.M002.zrCol8_proper": "∀ {a b i j : Nat},   instLTNat.lt a 21 →     instLTNat.lt b 21 →       instLTNat.lt i 10 →         instLTNat.lt j 10 →           Ne a b →             Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) →               Ne (ZeckendorfTwoTermSumClique.M002.zrCol8 a) (ZeckendorfTwoTermSumClique.M002.zrCol8 b)",
-      "ZeckendorfTwoTermSumClique.M002.zr_clique_bound_eight": "∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 8 S → instLENat.le S.card 7",
-      "ZeckendorfTwoTermSumClique.M003.zr_fib_lt_of_fib_lt": "∀ {a b : Nat}, instLTNat.lt (Nat.fib a) (Nat.fib b) → instLTNat.lt a b",
-      "ZeckendorfTwoTermSumClique.M003.zr_not_fib_between": "∀ {a x : Nat},   instLTNat.lt (Nat.fib a) x → instLTNat.lt x (Nat.fib (instHAdd.hAdd a 1)) → Not (Exists fun i => Eq x (Nat.fib i))",
-      "ZeckendorfTwoTermSumClique.M003.zr_fib_of_two": "∀ {a x : Nat},   (Exists fun i => Eq x (Nat.fib i)) →     instLENat.le (Nat.fib a) x →       instLTNat.lt x (Nat.fib (instHAdd.hAdd a 2)) → Or (Eq x (Nat.fib a)) (Eq x (Nat.fib (instHAdd.hAdd a 1)))",
-      "ZeckendorfTwoTermSumClique.M003.zr_fib_of_three": "∀ {a x : Nat},   (Exists fun i => Eq x (Nat.fib i)) →     instLENat.le (Nat.fib a) x →       instLTNat.lt x (Nat.fib (instHAdd.hAdd a 3)) →         Or (Eq x (Nat.fib a)) (Or (Eq x (Nat.fib (instHAdd.hAdd a 1))) (Eq x (Nat.fib (instHAdd.hAdd a 2))))",
-      "ZeckendorfTwoTermSumClique.M003.zr_top_index": "∀ {n : Nat},   instLENat.le 1 n →     Exists fun t =>       And (instLENat.le 2 t) (And (instLENat.le (Nat.fib t) n) (instLTNat.lt n (Nat.fib (instHAdd.hAdd t 1))))",
-      "ZeckendorfTwoTermSumClique.M003.zr_sub_top_isFib": "∀ {n t : Nat},   (Exists fun i => Exists fun j => Eq n (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →     instLENat.le 2 t →       instLENat.le (Nat.fib t) n →         instLTNat.lt n (Nat.fib (instHAdd.hAdd t 1)) → Exists fun i => Eq (instHSub.hSub n (Nat.fib t)) (Nat.fib i)",
-      "ZeckendorfTwoTermSumClique.M003.zr_fib_diff_three": "∀ {e x p : Nat},   instLENat.le 1 e →     instLENat.le (Nat.fib p) e →       instLTNat.lt e (Nat.fib (instHAdd.hAdd p 1)) →         (Exists fun i => Eq x (Nat.fib i)) →           instLENat.le e x →             (Exists fun i => Eq (instHSub.hSub x e) (Nat.fib i)) →               Or (Eq x (Nat.fib p)) (Or (Eq x (Nat.fib (instHAdd.hAdd p 1))) (Eq x (Nat.fib (instHAdd.hAdd p 2))))",
-      "ZeckendorfTwoTermSumClique.M003.zr_fib_diff_one": "∀ {e x p : Nat},   instLENat.le 1 e →     instLENat.le (Nat.fib p) e →       instLTNat.lt e (Nat.fib (instHAdd.hAdd p 1)) →         (Exists fun i => Eq x (Nat.fib i)) →           instLENat.le e x →             (Exists fun i => Eq (instHSub.hSub x e) (Nat.fib i)) →               Not (Exists fun i => Eq e (Nat.fib i)) → Eq x (Nat.fib (instHAdd.hAdd p 1))",
-      "ZeckendorfTwoTermSumClique.M004.zr_canon_top": "∀ {n : Nat},   instLENat.le 1 n →     (Exists fun i => Exists fun j => Eq n (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →       Exists fun t =>         Exists fun a =>           And (instLENat.le 2 t)             (And (instLENat.le (Nat.fib t) n)               (And (instLTNat.lt n (Nat.fib (instHAdd.hAdd t 1)))                 (And (Eq n (instHAdd.hAdd (Nat.fib t) (Nat.fib a))) (instLTNat.lt a t))))",
-      "ZeckendorfTwoTermSumClique.M004.zr_sporadic_location": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           instLTNat.lt h₂ (Nat.fib k) →             ∀ (v : Nat),               instLTNat.lt v (Nat.fib k) →                 Not                     (Exists fun t =>                       Exists fun s =>                         Exists fun s' =>                           And (instLENat.le (instHSub.hSub k 2) t)                             (And (instLENat.le t (instHAdd.hAdd k 1))                               (And (instLENat.le s t)                                 (And (instLENat.le s' t)                                   (And (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))                                     (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s')))))))) →                   (Exists fun t =>                       Exists fun s =>                         And (instLENat.le (instHSub.hSub k 2) t)                           (And (instLENat.le t (instHAdd.hAdd k 1))                             (And (instLENat.le s t)                               (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))))) →                     (Exists fun t =>                         Exists fun s =>                           And (instLENat.le (instHSub.hSub k 2) t)                             (And (instLENat.le t (instHAdd.hAdd k 1))                               (And (instLENat.le s t)                                 (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))))) →                       Or (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib k) (Nat.fib (instHSub.hSub k 2))))                         (Exists fun a =>                           Exists fun b =>                             And (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib (instHSub.hSub k 1)) (Nat.fib a)))                               (And                                 (Eq (Nat.fib a)                                   (instHAdd.hAdd (Nat.fib b)                                     (instHSub.hSub (Nat.fib (instHSub.hSub k 2)) (instHSub.hSub h₂ h₁))))                                 (instLENat.le 1 (Nat.fib b))))",
-      "ZeckendorfTwoTermSumClique.M004.sporadic_card_le_three": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           instLTNat.lt h₂ (Nat.fib k) →             ∀ (U : Finset Nat),               (∀ (v : Nat),                   SetLike.instMembership.mem U v →                     And (instLTNat.lt v (Nat.fib k))                       (And                         (Not                           (Exists fun t =>                             Exists fun s =>                               Exists fun s' =>                                 And (instLENat.le (instHSub.hSub k 2) t)                                   (And (instLENat.le t (instHAdd.hAdd k 1))                                     (And (instLENat.le s t)                                       (And (instLENat.le s' t)                                         (And (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))                                           (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s')))))))))                         (And                           (Exists fun t =>                             Exists fun s =>                               And (instLENat.le (instHSub.hSub k 2) t)                                 (And (instLENat.le t (instHAdd.hAdd k 1))                                   (And (instLENat.le s t)                                     (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s))))))                           (Exists fun t =>                             Exists fun s =>                               And (instLENat.le (instHSub.hSub k 2) t)                                 (And (instLENat.le t (instHAdd.hAdd k 1))                                   (And (instLENat.le s t)                                     (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s))))))))) →                 instLENat.le U.card 3",
-      "ZeckendorfTwoTermSumClique.M005.regular_at_card_le": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           ∀ (X : Nat) (R : Finset Nat),             (∀ (v : Nat),                 SetLike.instMembership.mem R v →                   And (instLTNat.lt v (Nat.fib k))                     (Exists fun t =>                       Exists fun s =>                         Exists fun s' =>                           And (instLENat.le (instHSub.hSub k 2) t)                             (And (instLENat.le t (instHAdd.hAdd k 1))                               (And (instLENat.le s' t)                                 (And (Eq (Nat.fib s') X)                                   (And (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))                                     (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s'))))))))) →               Or (instLENat.le R.card 2) (And (Eq X (Nat.fib (instHSub.hSub k 2))) (instLENat.le R.card 3))",
-      "ZeckendorfTwoTermSumClique.M006.zr_range_of_check": "∀ {n m : Nat} {c : Nat → Nat},   Eq (ZeckendorfTwoTermSumClique.M006.zrColRange n m c) Bool.true → ∀ (a : Nat), instLTNat.lt a n → instLTNat.lt (c a) m",
-      "ZeckendorfTwoTermSumClique.M006.zr_proper_of_check": "∀ {n N : Nat} {c : Nat → Nat} {W : List Nat},   instLENat.le (instHMul.hMul 2 n) (Nat.fib N) →     (∀ (i : Nat),         instLTNat.lt i N →           ∀ (j : Nat),             instLTNat.lt j N →               instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 n) →                 List.instMembership.mem W (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →       Eq (ZeckendorfTwoTermSumClique.M006.zrColCheck n c W) Bool.true →         ∀ (a b : Nat),           instLTNat.lt a n →             instLTNat.lt b n →               Ne a b →                 (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →                   Ne (c a) (c b)",
-      "ZeckendorfTwoTermSumClique.M006.zrW9_mem": "∀ (i : Nat),   instLTNat.lt i 11 →     ∀ (j : Nat),       instLTNat.lt j 11 →         instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 34) →           List.instMembership.mem ZeckendorfTwoTermSumClique.M006.zrW9 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
-      "ZeckendorfTwoTermSumClique.M006.zrCol9_check": "Eq   (ZeckendorfTwoTermSumClique.M006.zrColCheck 34 ZeckendorfTwoTermSumClique.M006.zrCol9     ZeckendorfTwoTermSumClique.M006.zrW9)   Bool.true",
-      "ZeckendorfTwoTermSumClique.M006.zrCol9_range": "Eq (ZeckendorfTwoTermSumClique.M006.zrColRange 34 8 ZeckendorfTwoTermSumClique.M006.zrCol9) Bool.true",
-      "ZeckendorfTwoTermSumClique.M006.level_colouring_nine": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 9) → instLTNat.lt (c a) 8)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 9) →         instLTNat.lt b (Nat.fib 9) →           Ne a b →             (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →               Ne (c a) (c b))",
-      "ZeckendorfTwoTermSumClique.M006.zrW10_mem": "∀ (i : Nat),   instLTNat.lt i 12 →     ∀ (j : Nat),       instLTNat.lt j 12 →         instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 55) →           List.instMembership.mem ZeckendorfTwoTermSumClique.M006.zrW10 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
-      "ZeckendorfTwoTermSumClique.M006.zrCol10_check": "Eq   (ZeckendorfTwoTermSumClique.M006.zrColCheck 55 ZeckendorfTwoTermSumClique.M006.zrCol10     ZeckendorfTwoTermSumClique.M006.zrW10)   Bool.true",
-      "ZeckendorfTwoTermSumClique.M006.zrCol10_range": "Eq (ZeckendorfTwoTermSumClique.M006.zrColRange 55 9 ZeckendorfTwoTermSumClique.M006.zrCol10) Bool.true",
-      "ZeckendorfTwoTermSumClique.M006.level_colouring_ten": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 10) → instLTNat.lt (c a) 9)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 10) →         instLTNat.lt b (Nat.fib 10) →           Ne a b →             (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →               Ne (c a) (c b))",
-      "ZeckendorfTwoTermSumClique.M006.zrW11_mem": "∀ (i : Nat),   instLTNat.lt i 13 →     ∀ (j : Nat),       instLTNat.lt j 13 →         instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 89) →           List.instMembership.mem ZeckendorfTwoTermSumClique.M006.zrW11 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
-      "ZeckendorfTwoTermSumClique.M006.zrCol11_check": "Eq   (ZeckendorfTwoTermSumClique.M006.zrColCheck 89 ZeckendorfTwoTermSumClique.M006.zrCol11     ZeckendorfTwoTermSumClique.M006.zrW11)   Bool.true",
-      "ZeckendorfTwoTermSumClique.M006.zrCol11_range": "Eq (ZeckendorfTwoTermSumClique.M006.zrColRange 89 10 ZeckendorfTwoTermSumClique.M006.zrCol11) Bool.true",
-      "ZeckendorfTwoTermSumClique.M006.level_colouring_eleven": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 11) → instLTNat.lt (c a) 10)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 11) →         instLTNat.lt b (Nat.fib 11) →           Ne a b →             (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →               Ne (c a) (c b))",
-      "ZeckendorfTwoTermSumClique.M006.zrW12_mem": "∀ (i : Nat),   instLTNat.lt i 14 →     ∀ (j : Nat),       instLTNat.lt j 14 →         instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 144) →           List.instMembership.mem ZeckendorfTwoTermSumClique.M006.zrW12 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
-      "ZeckendorfTwoTermSumClique.M006.zrCol12_check": "Eq   (ZeckendorfTwoTermSumClique.M006.zrColCheck 144 ZeckendorfTwoTermSumClique.M006.zrCol12     ZeckendorfTwoTermSumClique.M006.zrW12)   Bool.true",
-      "ZeckendorfTwoTermSumClique.M006.zrCol12_range": "Eq (ZeckendorfTwoTermSumClique.M006.zrColRange 144 11 ZeckendorfTwoTermSumClique.M006.zrCol12) Bool.true",
-      "ZeckendorfTwoTermSumClique.M006.level_colouring_twelve": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 12) → instLTNat.lt (c a) 11)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 12) →         instLTNat.lt b (Nat.fib 12) →           Ne a b →             (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →               Ne (c a) (c b))",
-      "ZeckendorfTwoTermSumClique.isFibSum_of_zeckWeight_le_two": "∀ (n : Nat), instLENat.le (ZeckendorfTwoTermSumClique.zeckWeight n) 2 → ZeckendorfTwoTermSumClique.IsFibSum n",
-      "ZeckendorfTwoTermSumClique.fibSumClique_card_le_seven": "∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsFibSumClique 8 S → instLENat.le S.card 7",
-      "ZeckendorfTwoTermSumClique.regular_at_card_le": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           ∀ (X : Nat) (R : Finset Nat),             (∀ (v : Nat),                 SetLike.instMembership.mem R v →                   And (instLTNat.lt v (Nat.fib k)) (ZeckendorfTwoTermSumClique.IsRegularCNAt k h₁ h₂ X v)) →               Or (instLENat.le R.card 2) (And (Eq X (Nat.fib (instHSub.hSub k 2))) (instLENat.le R.card 3))",
-      "ZeckendorfTwoTermSumClique.regular_card_le_seven": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           ∀ (R : Finset Nat),             (∀ (v : Nat),                 SetLike.instMembership.mem R v →                   And (instLTNat.lt v (Nat.fib k)) (ZeckendorfTwoTermSumClique.IsRegularCN k h₁ h₂ v)) →               instLENat.le R.card 7",
-      "ZeckendorfTwoTermSumClique.sporadic_card_le_three": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           instLTNat.lt h₂ (Nat.fib k) →             ∀ (U : Finset Nat),               (∀ (v : Nat),                   SetLike.instMembership.mem U v →                     And (instLTNat.lt v (Nat.fib k))                       (And (Not (ZeckendorfTwoTermSumClique.IsRegularCN k h₁ h₂ v))                         (And (ZeckendorfTwoTermSumClique.WindowRep k (instHAdd.hAdd v h₁))                           (ZeckendorfTwoTermSumClique.WindowRep k (instHAdd.hAdd v h₂))))) →                 instLENat.le U.card 3",
-      "ZeckendorfTwoTermSumClique.fibSum_window_rep": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (n : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) n →         instLTNat.lt n (instHMul.hMul 2 (Nat.fib k)) →           ZeckendorfTwoTermSumClique.IsFibSum n →             Exists fun t =>               Exists fun s =>                 And (instLENat.le (instHSub.hSub k 2) t)                   (And (instLENat.le t (instHAdd.hAdd k 1))                     (And (instLENat.le s t) (Eq n (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))))",
-      "ZeckendorfTwoTermSumClique.top_pair_common_card_le_ten": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           instLTNat.lt h₂ (Nat.fib k) →             ∀ (T : Finset Nat),               (∀ (v : Nat),                   SetLike.instMembership.mem T v →                     And (instLTNat.lt v (Nat.fib k))                       (And (ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd v h₁))                         (ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd v h₂)))) →                 instLENat.le T.card 10",
-      "ZeckendorfTwoTermSumClique.isFibSumClique_of_isZeckTwoSumClique": "∀ {k : Nat} {S : Finset Nat},   ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → ZeckendorfTwoTermSumClique.IsFibSumClique k S",
-      "ZeckendorfTwoTermSumClique.card_le_twelve_of_two_top": "∀ {k : Nat},   instLENat.le 9 k →     ∀ {S : Finset Nat},       ZeckendorfTwoTermSumClique.IsFibSumClique k S →         ∀ {a b : Nat},           SetLike.instMembership.mem S a →             SetLike.instMembership.mem S b →               instLENat.le (Nat.fib (instHSub.hSub k 1)) a → instLTNat.lt a b → instLENat.le S.card 12",
-      "ZeckendorfTwoTermSumClique.fibSumClique_card_le_of_colouring": "∀ {k m : Nat} (c : Nat → Nat),   (∀ (a : Nat), instLTNat.lt a (Nat.fib k) → instLTNat.lt (c a) m) →     (∀ (a b : Nat),         instLTNat.lt a (Nat.fib k) →           instLTNat.lt b (Nat.fib k) →             Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b)) →       ∀ {S : Finset Nat}, ZeckendorfTwoTermSumClique.IsFibSumClique k S → instLENat.le S.card m",
-      "ZeckendorfTwoTermSumClique.level_colouring_nine": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 9) → instLTNat.lt (c a) 8)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 9) →         instLTNat.lt b (Nat.fib 9) → Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
-      "ZeckendorfTwoTermSumClique.level_colouring_ten": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 10) → instLTNat.lt (c a) 9)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 10) →         instLTNat.lt b (Nat.fib 10) → Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
-      "ZeckendorfTwoTermSumClique.level_colouring_eleven": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 11) → instLTNat.lt (c a) 10)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 11) →         instLTNat.lt b (Nat.fib 11) → Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
-      "ZeckendorfTwoTermSumClique.level_colouring_twelve": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 12) → instLTNat.lt (c a) 11)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 12) →         instLTNat.lt b (Nat.fib 12) → Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
-      "ZeckendorfTwoTermSumClique.small_level_colouring": "∀ (K : Nat),   instLENat.le 9 K →     instLENat.le K 12 →       Exists fun c =>         And (∀ (a : Nat), instLTNat.lt a (Nat.fib K) → instLTNat.lt (c a) (instHSub.hSub K 1))           (∀ (a b : Nat),             instLTNat.lt a (Nat.fib K) →               instLTNat.lt b (Nat.fib K) →                 Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
-      "ZeckendorfTwoTermSumClique.fibSumClique_card_le_small": "∀ (k : Nat),   instLENat.le 8 k →     instLENat.le k 12 →       ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsFibSumClique k S → instLENat.le S.card (instHSub.hSub k 1)",
-      "ZeckendorfTwoTermSumClique.isFibSumClique_filter_lt": "∀ {k : Nat} {S : Finset Nat},   ZeckendorfTwoTermSumClique.IsFibSumClique (instHAdd.hAdd k 1) S →     ZeckendorfTwoTermSumClique.IsFibSumClique k (Finset.filter (fun x => instLTNat.lt x (Nat.fib k)) S)",
-      "ZeckendorfTwoTermSumClique.fibSumClique_card_le_large": "∀ (k : Nat),   instLENat.le 12 k →     ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsFibSumClique k S → instLENat.le S.card (instHSub.hSub k 1)",
-      "ZeckendorfTwoTermSumClique.fibSumClique_card_le": "∀ (k : Nat),   instLENat.le 8 k →     ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsFibSumClique k S → instLENat.le S.card (instHSub.hSub k 1)",
-      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "∀ (k : Nat),   instLENat.le 8 k →     ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → instLENat.le S.card (instHSub.hSub k 1)"
-    },
-    "trusted_definition_surface": [
-      "ZeckendorfTwoTermSumClique.IsFibSum (ZeckendorfTwoTermSumClique.Main)",
-      "ZeckendorfTwoTermSumClique.IsFibSumClique (ZeckendorfTwoTermSumClique.Main)",
-      "ZeckendorfTwoTermSumClique.IsRegularCN (ZeckendorfTwoTermSumClique.Main)",
-      "ZeckendorfTwoTermSumClique.IsRegularCNAt (ZeckendorfTwoTermSumClique.Main)",
-      "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.M002.zrCol8 (ZeckendorfTwoTermSumClique.M002)",
-      "ZeckendorfTwoTermSumClique.M002.zrCol8Check (ZeckendorfTwoTermSumClique.M002)",
-      "ZeckendorfTwoTermSumClique.M002.zrW10 (ZeckendorfTwoTermSumClique.M002)",
-      "ZeckendorfTwoTermSumClique.M006.zrCol10 (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.M006.zrCol11 (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.M006.zrCol12 (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.M006.zrCol9 (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.M006.zrColCheck (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.M006.zrColRange (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.M006.zrW10 (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.M006.zrW11 (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.M006.zrW12 (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.M006.zrW9 (ZeckendorfTwoTermSumClique.M006)",
-      "ZeckendorfTwoTermSumClique.WindowRep (ZeckendorfTwoTermSumClique.Main)",
-      "ZeckendorfTwoTermSumClique.maxFibFast (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.maxFibFast._f (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.maxFibFast.match_1 (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.maxFibLe (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.maxFibLoop (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.maxFibLoop._unary (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.maxFibLoop._unary._proof_1 (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.zeckFast (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.zeckFast._f (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.zeckFast.match_1 (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.zeckWeight (ZeckendorfTwoTermSumClique.Defs)",
-      "ZeckendorfTwoTermSumClique.zeckWeight._proof_1 (ZeckendorfTwoTermSumClique.Defs)"
-    ],
-    "custom_definition_count": 31,
-    "spec_comparator_checked": 8,
-    "spec_mismatches": []
-  },
-  "kernel_fidelity": {
-    "ok": true,
-    "errors": [],
-    "spec_module": "Challenge",
-    "statements": {
-      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "∀ (k : ℕ), 8 ≤ k → ∀ (S : Finset ℕ), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → S.card ≤ k - 1",
-      "ZeckendorfTwoTermSumClique.fibSet_sharp": "∀ (k : ℕ), 2 ≤ k → ∃ (S : Finset ℕ), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S ∧ S.card = k - 1",
-      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": "∃ (S : Finset ℕ), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 7 S ∧ S.card = 7"
-    },
-    "statement_sha256": {
-      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "479fde68150705ca4517d4e838a3fb59f7d62ae6cc4f9a717f27a6c5762e8dc2",
-      "ZeckendorfTwoTermSumClique.fibSet_sharp": "828ab2b7552fa5676d1d7004d014289bd5f4cc39d0a04fe3390e387d4e2be1da",
-      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": "2bc27c7cef3baedb6a5502ed473b90be4c5c7013dd7de8c40673231bbf308eef"
-    },
-    "binders": {
-      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": 4,
-      "ZeckendorfTwoTermSumClique.fibSet_sharp": 2,
-      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": 0
-    },
-    "nonvacuity": {
-      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "∃ (k : ℕ) (_ : 8 ≤ k) (S : Finset ℕ) (_ : ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S), True",
-      "ZeckendorfTwoTermSumClique.fibSet_sharp": "∃ (k : ℕ) (_ : 2 ≤ k), True",
-      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": "True"
-    },
-    "witnesses": {
-      "ZeckendorfTwoTermSumClique.fibSet_sharp": [
-        "ZeckendorfTwoTermSumClique.fibSet_sharp_nonvacuous"
-      ],
-      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": [],
-      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": [
-        "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound_nonvacuous"
-      ]
-    },
-    "surface": [
-      "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique",
-      "ZeckendorfTwoTermSumClique.zeckWeight",
-      "ZeckendorfTwoTermSumClique.maxFibLe",
-      "ZeckendorfTwoTermSumClique.maxFibLoop"
-    ],
-    "domain_model_surface": [
-      "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique",
-      "ZeckendorfTwoTermSumClique.zeckWeight",
-      "ZeckendorfTwoTermSumClique.maxFibLe",
-      "ZeckendorfTwoTermSumClique.maxFibLoop"
-    ],
-    "footguns": [
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ZeckendorfTwoTermSumClique.fibSet_sharp",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ZeckendorfTwoTermSumClique.zeckWeight",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ZeckendorfTwoTermSumClique.zeckWeight.eq_def",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      },
-      {
-        "file": "Challenge",
-        "line": null,
-        "kind": "nat_truncating_sub",
-        "declaration": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound",
-        "details": [
-          "HSub.hSub at Nat"
-        ],
-        "source": "kernel"
-      }
-    ],
-    "orphan_instances": [],
-    "sanity_theorems": [
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound_nonvacuous",
-        "statement": "∃ (k : ℕ) (_ : 8 ≤ k) (S : Finset ℕ) (_ : ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.zeckWeight"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_zeckWeight_11",
-        "statement": "ZeckendorfTwoTermSumClique.zeckWeight 11 = 2"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.maxFibLe"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10",
-        "statement": "ZeckendorfTwoTermSumClique.maxFibLe 10 = 8"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_oob",
-        "statement": "¬ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 8 {21}"
-      },
-      {
-        "axioms": [],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [],
-        "name": "ZeckendorfTwoTermSumClique.fibSet_sharp_nonvacuous",
-        "statement": "∃ (k : ℕ) (_ : 2 ≤ k), True"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.maxFibLoop"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10_ne_13",
-        "statement": "ZeckendorfTwoTermSumClique.maxFibLoop 10 1 1 ≠ 13"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.zeckWeight"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12_ne_two",
-        "statement": "ZeckendorfTwoTermSumClique.zeckWeight 12 ≠ 2"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_weight3",
-        "statement": "¬ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 8 {4, 8}"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.zeckWeight"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_zeckWeight_zero",
-        "statement": "ZeckendorfTwoTermSumClique.zeckWeight 0 = 0"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.maxFibLoop"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10",
-        "statement": "ZeckendorfTwoTermSumClique.maxFibLoop 10 1 1 = 8"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "negative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.maxFibLe"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10_ne_13",
-        "statement": "ZeckendorfTwoTermSumClique.maxFibLe 10 ≠ 13"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.maxFibLe"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLe_zero",
-        "statement": "ZeckendorfTwoTermSumClique.maxFibLe 0 = 1"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.zeckWeight"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12",
-        "statement": "ZeckendorfTwoTermSumClique.zeckWeight 12 = 3"
-      },
-      {
-        "axioms": [
-          "propext",
-          "Classical.choice",
-          "Quot.sound"
-        ],
-        "bad_axioms": [],
-        "class": "affirmative",
-        "constants": [
-          "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique"
-        ],
-        "name": "ZeckendorfTwoTermSumClique.sanity_isZeckTwoSumClique_k8_nonfib",
-        "statement": "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 8 {0, 1, 3, 5, 8, 10, 13}"
-      }
-    ]
-  },
   "target": "ZeckendorfTwoTermSumClique",
   "spec_file": "Challenge.lean",
   "sanity_file": "ZeckendorfTwoTermSumClique/Sanity.lean",
   "source_files": 11,
-  "sources_sha256": "01e8293e6c839746a42fd6d505660f545725fba7f9ff495e61ecb8c840f608c6",
+  "sources_sha256": "617715b6447ff99dada1e020acb46cdb945b54228a7bddd7f1fdf85f7b16f017",
   "per_file_sha256": {
     "ZeckendorfTwoTermSumClique.lean": "40f47e70d6ce6d571539d8848ee7e00e5a60f95394b0c189df7d208e147934ef",
     "ZeckendorfTwoTermSumClique/Defs.lean": "1b4cf2a7ebed2bd57f803271d90f5a4bc346f7f111a9b3eed79a71d65af4d03b",
@@ -485,7 +103,7 @@
     "ZeckendorfTwoTermSumClique/M005.lean": "e337f8e25a47aca78cfe2272e702fb809004b2b216107ef23c0f7d02101a4ce6",
     "ZeckendorfTwoTermSumClique/M006.lean": "dca9258e3e3163c5dd5cdf53b06706f9a716ecb6021bdb5efc539246ad4e8332",
     "ZeckendorfTwoTermSumClique/Main.lean": "589003a3cc49b038ef10e7ca6e597a90012e575af539303367c7132d63189b54",
-    "ZeckendorfTwoTermSumClique/Sanity.lean": "46ebab1d3af58c669eeab93964c1d3da903fcc43d8e064744aa1b5ae97ac1931",
+    "ZeckendorfTwoTermSumClique/Sanity.lean": "083d4f7837175a80e823624dcec83a7597a132df05719d5427f748c96af136de",
     "ZeckendorfTwoTermSumClique/Verify.lean": "4883b71acac2318024c7e10695e81b571306aca7466ba8721e52ef3fad00521b"
   },
   "inputs_sha256": {
@@ -1025,5 +643,388 @@
     "positive_tests": 7,
     "negative_tests": 5,
     "errors": []
+  },
+  "declarations_verified": 68,
+  "axioms_stdout_sha256": "cfaa8fc73f79f82f4a7d2175d2454fc8291ee710c04f176707a98a344da35a1b",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "ZeckendorfTwoTermSumClique.maxFibLe_spec": "∀ (n : Nat),   instLENat.le 1 n →     Exists fun m =>       And (Eq (ZeckendorfTwoTermSumClique.maxFibLe n) (Nat.fib m))         (And (instLENat.le (Nat.fib m) n) (instLTNat.lt n (Nat.fib (instHAdd.hAdd m 1))))",
+      "ZeckendorfTwoTermSumClique.fibSet_sharp": "∀ (k : Nat),   instLENat.le 2 k →     Exists fun S => And (ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S) (Eq S.card (instHSub.hSub k 1))",
+      "ZeckendorfTwoTermSumClique.maxFibLoop_eq_fast": "∀ (fuel n a b : Nat),   instLENat.le (instHSub.hSub (instHAdd.hAdd n 1) b) fuel →     Eq (ZeckendorfTwoTermSumClique.maxFibLoop n a b) (ZeckendorfTwoTermSumClique.maxFibFast fuel n a b)",
+      "ZeckendorfTwoTermSumClique.zeckWeight_eq_fast": "∀ (fuel n : Nat),   instLENat.le n fuel → Eq (ZeckendorfTwoTermSumClique.zeckWeight n) (ZeckendorfTwoTermSumClique.zeckFast fuel n)",
+      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": "Exists fun S => And (ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 7 S) (Eq S.card 7)",
+      "ZeckendorfTwoTermSumClique.M001.zr_maxFibLe_fib_le": "∀ (n : Nat),   instLENat.le 1 n →     Exists fun m =>       And (Eq (ZeckendorfTwoTermSumClique.maxFibLe n) (Nat.fib m))         (instLENat.le (ZeckendorfTwoTermSumClique.maxFibLe n) n)",
+      "ZeckendorfTwoTermSumClique.M001.zr_zeckWeight_succ": "∀ (n : Nat),   Ne n 0 →     Eq (ZeckendorfTwoTermSumClique.zeckWeight n)       (instHAdd.hAdd 1         (ZeckendorfTwoTermSumClique.zeckWeight (instHSub.hSub n (ZeckendorfTwoTermSumClique.maxFibLe n))))",
+      "ZeckendorfTwoTermSumClique.M001.zr_zeckWeight_eq_zero": "∀ {n : Nat}, Eq (ZeckendorfTwoTermSumClique.zeckWeight n) 0 → Eq n 0",
+      "ZeckendorfTwoTermSumClique.M001.zr_zeckWeight_le_one": "∀ {n : Nat}, instLENat.le (ZeckendorfTwoTermSumClique.zeckWeight n) 1 → Exists fun m => Eq n (Nat.fib m)",
+      "ZeckendorfTwoTermSumClique.M001.zr_zeckWeight_le_two": "∀ {n : Nat},   instLENat.le (ZeckendorfTwoTermSumClique.zeckWeight n) 2 →     Exists fun i => Exists fun j => Eq n (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
+      "ZeckendorfTwoTermSumClique.M001.zr_clique_sum_fib": "∀ {k : Nat} {S : Finset Nat},   ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S →     ∀ {a b : Nat},       SetLike.instMembership.mem S a →         SetLike.instMembership.mem S b →           Ne a b → Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
+      "ZeckendorfTwoTermSumClique.M002.zr_weight_le_two_sum_fib": "∀ {n : Nat},   instLENat.le (ZeckendorfTwoTermSumClique.zeckWeight n) 2 →     Exists fun i => Exists fun j => Eq n (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
+      "ZeckendorfTwoTermSumClique.M002.zr_card_le_of_colouring": "∀ {k m : Nat} (c : Nat → Nat),   (∀ (a : Nat), instLTNat.lt a (Nat.fib k) → instLTNat.lt (c a) m) →     (∀ (a b : Nat),         instLTNat.lt a (Nat.fib k) →           instLTNat.lt b (Nat.fib k) →             Ne a b →               (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →                 Ne (c a) (c b)) →       ∀ {S : Finset Nat}, ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → instLENat.le S.card m",
+      "ZeckendorfTwoTermSumClique.M002.zr_fib_index_lt_ten": "∀ {i : Nat}, instLENat.le (Nat.fib i) 40 → instLTNat.lt i 10",
+      "ZeckendorfTwoTermSumClique.M002.zr_mem_W10": "∀ {i j : Nat},   instLTNat.lt i 10 →     instLTNat.lt j 10 →       List.instMembership.mem ZeckendorfTwoTermSumClique.M002.zrW10 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
+      "ZeckendorfTwoTermSumClique.M002.zrCol8Check_true": "Eq ZeckendorfTwoTermSumClique.M002.zrCol8Check Bool.true",
+      "ZeckendorfTwoTermSumClique.M002.zrCol8_proper": "∀ {a b i j : Nat},   instLTNat.lt a 21 →     instLTNat.lt b 21 →       instLTNat.lt i 10 →         instLTNat.lt j 10 →           Ne a b →             Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) →               Ne (ZeckendorfTwoTermSumClique.M002.zrCol8 a) (ZeckendorfTwoTermSumClique.M002.zrCol8 b)",
+      "ZeckendorfTwoTermSumClique.M002.zr_clique_bound_eight": "∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 8 S → instLENat.le S.card 7",
+      "ZeckendorfTwoTermSumClique.M003.zr_fib_lt_of_fib_lt": "∀ {a b : Nat}, instLTNat.lt (Nat.fib a) (Nat.fib b) → instLTNat.lt a b",
+      "ZeckendorfTwoTermSumClique.M003.zr_not_fib_between": "∀ {a x : Nat},   instLTNat.lt (Nat.fib a) x → instLTNat.lt x (Nat.fib (instHAdd.hAdd a 1)) → Not (Exists fun i => Eq x (Nat.fib i))",
+      "ZeckendorfTwoTermSumClique.M003.zr_fib_of_two": "∀ {a x : Nat},   (Exists fun i => Eq x (Nat.fib i)) →     instLENat.le (Nat.fib a) x →       instLTNat.lt x (Nat.fib (instHAdd.hAdd a 2)) → Or (Eq x (Nat.fib a)) (Eq x (Nat.fib (instHAdd.hAdd a 1)))",
+      "ZeckendorfTwoTermSumClique.M003.zr_fib_of_three": "∀ {a x : Nat},   (Exists fun i => Eq x (Nat.fib i)) →     instLENat.le (Nat.fib a) x →       instLTNat.lt x (Nat.fib (instHAdd.hAdd a 3)) →         Or (Eq x (Nat.fib a)) (Or (Eq x (Nat.fib (instHAdd.hAdd a 1))) (Eq x (Nat.fib (instHAdd.hAdd a 2))))",
+      "ZeckendorfTwoTermSumClique.M003.zr_top_index": "∀ {n : Nat},   instLENat.le 1 n →     Exists fun t =>       And (instLENat.le 2 t) (And (instLENat.le (Nat.fib t) n) (instLTNat.lt n (Nat.fib (instHAdd.hAdd t 1))))",
+      "ZeckendorfTwoTermSumClique.M003.zr_sub_top_isFib": "∀ {n t : Nat},   (Exists fun i => Exists fun j => Eq n (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →     instLENat.le 2 t →       instLENat.le (Nat.fib t) n →         instLTNat.lt n (Nat.fib (instHAdd.hAdd t 1)) → Exists fun i => Eq (instHSub.hSub n (Nat.fib t)) (Nat.fib i)",
+      "ZeckendorfTwoTermSumClique.M003.zr_fib_diff_three": "∀ {e x p : Nat},   instLENat.le 1 e →     instLENat.le (Nat.fib p) e →       instLTNat.lt e (Nat.fib (instHAdd.hAdd p 1)) →         (Exists fun i => Eq x (Nat.fib i)) →           instLENat.le e x →             (Exists fun i => Eq (instHSub.hSub x e) (Nat.fib i)) →               Or (Eq x (Nat.fib p)) (Or (Eq x (Nat.fib (instHAdd.hAdd p 1))) (Eq x (Nat.fib (instHAdd.hAdd p 2))))",
+      "ZeckendorfTwoTermSumClique.M003.zr_fib_diff_one": "∀ {e x p : Nat},   instLENat.le 1 e →     instLENat.le (Nat.fib p) e →       instLTNat.lt e (Nat.fib (instHAdd.hAdd p 1)) →         (Exists fun i => Eq x (Nat.fib i)) →           instLENat.le e x →             (Exists fun i => Eq (instHSub.hSub x e) (Nat.fib i)) →               Not (Exists fun i => Eq e (Nat.fib i)) → Eq x (Nat.fib (instHAdd.hAdd p 1))",
+      "ZeckendorfTwoTermSumClique.M004.zr_canon_top": "∀ {n : Nat},   instLENat.le 1 n →     (Exists fun i => Exists fun j => Eq n (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →       Exists fun t =>         Exists fun a =>           And (instLENat.le 2 t)             (And (instLENat.le (Nat.fib t) n)               (And (instLTNat.lt n (Nat.fib (instHAdd.hAdd t 1)))                 (And (Eq n (instHAdd.hAdd (Nat.fib t) (Nat.fib a))) (instLTNat.lt a t))))",
+      "ZeckendorfTwoTermSumClique.M004.zr_sporadic_location": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           instLTNat.lt h₂ (Nat.fib k) →             ∀ (v : Nat),               instLTNat.lt v (Nat.fib k) →                 Not                     (Exists fun t =>                       Exists fun s =>                         Exists fun s' =>                           And (instLENat.le (instHSub.hSub k 2) t)                             (And (instLENat.le t (instHAdd.hAdd k 1))                               (And (instLENat.le s t)                                 (And (instLENat.le s' t)                                   (And (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))                                     (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s')))))))) →                   (Exists fun t =>                       Exists fun s =>                         And (instLENat.le (instHSub.hSub k 2) t)                           (And (instLENat.le t (instHAdd.hAdd k 1))                             (And (instLENat.le s t)                               (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))))) →                     (Exists fun t =>                         Exists fun s =>                           And (instLENat.le (instHSub.hSub k 2) t)                             (And (instLENat.le t (instHAdd.hAdd k 1))                               (And (instLENat.le s t)                                 (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))))) →                       Or (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib k) (Nat.fib (instHSub.hSub k 2))))                         (Exists fun a =>                           Exists fun b =>                             And (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib (instHSub.hSub k 1)) (Nat.fib a)))                               (And                                 (Eq (Nat.fib a)                                   (instHAdd.hAdd (Nat.fib b)                                     (instHSub.hSub (Nat.fib (instHSub.hSub k 2)) (instHSub.hSub h₂ h₁))))                                 (instLENat.le 1 (Nat.fib b))))",
+      "ZeckendorfTwoTermSumClique.M004.sporadic_card_le_three": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           instLTNat.lt h₂ (Nat.fib k) →             ∀ (U : Finset Nat),               (∀ (v : Nat),                   SetLike.instMembership.mem U v →                     And (instLTNat.lt v (Nat.fib k))                       (And                         (Not                           (Exists fun t =>                             Exists fun s =>                               Exists fun s' =>                                 And (instLENat.le (instHSub.hSub k 2) t)                                   (And (instLENat.le t (instHAdd.hAdd k 1))                                     (And (instLENat.le s t)                                       (And (instLENat.le s' t)                                         (And (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))                                           (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s')))))))))                         (And                           (Exists fun t =>                             Exists fun s =>                               And (instLENat.le (instHSub.hSub k 2) t)                                 (And (instLENat.le t (instHAdd.hAdd k 1))                                   (And (instLENat.le s t)                                     (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s))))))                           (Exists fun t =>                             Exists fun s =>                               And (instLENat.le (instHSub.hSub k 2) t)                                 (And (instLENat.le t (instHAdd.hAdd k 1))                                   (And (instLENat.le s t)                                     (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s))))))))) →                 instLENat.le U.card 3",
+      "ZeckendorfTwoTermSumClique.M005.regular_at_card_le": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           ∀ (X : Nat) (R : Finset Nat),             (∀ (v : Nat),                 SetLike.instMembership.mem R v →                   And (instLTNat.lt v (Nat.fib k))                     (Exists fun t =>                       Exists fun s =>                         Exists fun s' =>                           And (instLENat.le (instHSub.hSub k 2) t)                             (And (instLENat.le t (instHAdd.hAdd k 1))                               (And (instLENat.le s' t)                                 (And (Eq (Nat.fib s') X)                                   (And (Eq (instHAdd.hAdd v h₁) (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))                                     (Eq (instHAdd.hAdd v h₂) (instHAdd.hAdd (Nat.fib t) (Nat.fib s'))))))))) →               Or (instLENat.le R.card 2) (And (Eq X (Nat.fib (instHSub.hSub k 2))) (instLENat.le R.card 3))",
+      "ZeckendorfTwoTermSumClique.M006.zr_range_of_check": "∀ {n m : Nat} {c : Nat → Nat},   Eq (ZeckendorfTwoTermSumClique.M006.zrColRange n m c) Bool.true → ∀ (a : Nat), instLTNat.lt a n → instLTNat.lt (c a) m",
+      "ZeckendorfTwoTermSumClique.M006.zr_proper_of_check": "∀ {n N : Nat} {c : Nat → Nat} {W : List Nat},   instLENat.le (instHMul.hMul 2 n) (Nat.fib N) →     (∀ (i : Nat),         instLTNat.lt i N →           ∀ (j : Nat),             instLTNat.lt j N →               instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 n) →                 List.instMembership.mem W (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →       Eq (ZeckendorfTwoTermSumClique.M006.zrColCheck n c W) Bool.true →         ∀ (a b : Nat),           instLTNat.lt a n →             instLTNat.lt b n →               Ne a b →                 (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →                   Ne (c a) (c b)",
+      "ZeckendorfTwoTermSumClique.M006.zrW9_mem": "∀ (i : Nat),   instLTNat.lt i 11 →     ∀ (j : Nat),       instLTNat.lt j 11 →         instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 34) →           List.instMembership.mem ZeckendorfTwoTermSumClique.M006.zrW9 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
+      "ZeckendorfTwoTermSumClique.M006.zrCol9_check": "Eq   (ZeckendorfTwoTermSumClique.M006.zrColCheck 34 ZeckendorfTwoTermSumClique.M006.zrCol9     ZeckendorfTwoTermSumClique.M006.zrW9)   Bool.true",
+      "ZeckendorfTwoTermSumClique.M006.zrCol9_range": "Eq (ZeckendorfTwoTermSumClique.M006.zrColRange 34 8 ZeckendorfTwoTermSumClique.M006.zrCol9) Bool.true",
+      "ZeckendorfTwoTermSumClique.M006.level_colouring_nine": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 9) → instLTNat.lt (c a) 8)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 9) →         instLTNat.lt b (Nat.fib 9) →           Ne a b →             (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →               Ne (c a) (c b))",
+      "ZeckendorfTwoTermSumClique.M006.zrW10_mem": "∀ (i : Nat),   instLTNat.lt i 12 →     ∀ (j : Nat),       instLTNat.lt j 12 →         instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 55) →           List.instMembership.mem ZeckendorfTwoTermSumClique.M006.zrW10 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
+      "ZeckendorfTwoTermSumClique.M006.zrCol10_check": "Eq   (ZeckendorfTwoTermSumClique.M006.zrColCheck 55 ZeckendorfTwoTermSumClique.M006.zrCol10     ZeckendorfTwoTermSumClique.M006.zrW10)   Bool.true",
+      "ZeckendorfTwoTermSumClique.M006.zrCol10_range": "Eq (ZeckendorfTwoTermSumClique.M006.zrColRange 55 9 ZeckendorfTwoTermSumClique.M006.zrCol10) Bool.true",
+      "ZeckendorfTwoTermSumClique.M006.level_colouring_ten": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 10) → instLTNat.lt (c a) 9)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 10) →         instLTNat.lt b (Nat.fib 10) →           Ne a b →             (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →               Ne (c a) (c b))",
+      "ZeckendorfTwoTermSumClique.M006.zrW11_mem": "∀ (i : Nat),   instLTNat.lt i 13 →     ∀ (j : Nat),       instLTNat.lt j 13 →         instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 89) →           List.instMembership.mem ZeckendorfTwoTermSumClique.M006.zrW11 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
+      "ZeckendorfTwoTermSumClique.M006.zrCol11_check": "Eq   (ZeckendorfTwoTermSumClique.M006.zrColCheck 89 ZeckendorfTwoTermSumClique.M006.zrCol11     ZeckendorfTwoTermSumClique.M006.zrW11)   Bool.true",
+      "ZeckendorfTwoTermSumClique.M006.zrCol11_range": "Eq (ZeckendorfTwoTermSumClique.M006.zrColRange 89 10 ZeckendorfTwoTermSumClique.M006.zrCol11) Bool.true",
+      "ZeckendorfTwoTermSumClique.M006.level_colouring_eleven": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 11) → instLTNat.lt (c a) 10)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 11) →         instLTNat.lt b (Nat.fib 11) →           Ne a b →             (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →               Ne (c a) (c b))",
+      "ZeckendorfTwoTermSumClique.M006.zrW12_mem": "∀ (i : Nat),   instLTNat.lt i 14 →     ∀ (j : Nat),       instLTNat.lt j 14 →         instLTNat.lt (instHAdd.hAdd (Nat.fib i) (Nat.fib j)) (instHMul.hMul 2 144) →           List.instMembership.mem ZeckendorfTwoTermSumClique.M006.zrW12 (instHAdd.hAdd (Nat.fib i) (Nat.fib j))",
+      "ZeckendorfTwoTermSumClique.M006.zrCol12_check": "Eq   (ZeckendorfTwoTermSumClique.M006.zrColCheck 144 ZeckendorfTwoTermSumClique.M006.zrCol12     ZeckendorfTwoTermSumClique.M006.zrW12)   Bool.true",
+      "ZeckendorfTwoTermSumClique.M006.zrCol12_range": "Eq (ZeckendorfTwoTermSumClique.M006.zrColRange 144 11 ZeckendorfTwoTermSumClique.M006.zrCol12) Bool.true",
+      "ZeckendorfTwoTermSumClique.M006.level_colouring_twelve": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 12) → instLTNat.lt (c a) 11)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 12) →         instLTNat.lt b (Nat.fib 12) →           Ne a b →             (Exists fun i => Exists fun j => Eq (instHAdd.hAdd a b) (instHAdd.hAdd (Nat.fib i) (Nat.fib j))) →               Ne (c a) (c b))",
+      "ZeckendorfTwoTermSumClique.isFibSum_of_zeckWeight_le_two": "∀ (n : Nat), instLENat.le (ZeckendorfTwoTermSumClique.zeckWeight n) 2 → ZeckendorfTwoTermSumClique.IsFibSum n",
+      "ZeckendorfTwoTermSumClique.fibSumClique_card_le_seven": "∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsFibSumClique 8 S → instLENat.le S.card 7",
+      "ZeckendorfTwoTermSumClique.regular_at_card_le": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           ∀ (X : Nat) (R : Finset Nat),             (∀ (v : Nat),                 SetLike.instMembership.mem R v →                   And (instLTNat.lt v (Nat.fib k)) (ZeckendorfTwoTermSumClique.IsRegularCNAt k h₁ h₂ X v)) →               Or (instLENat.le R.card 2) (And (Eq X (Nat.fib (instHSub.hSub k 2))) (instLENat.le R.card 3))",
+      "ZeckendorfTwoTermSumClique.regular_card_le_seven": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           ∀ (R : Finset Nat),             (∀ (v : Nat),                 SetLike.instMembership.mem R v →                   And (instLTNat.lt v (Nat.fib k)) (ZeckendorfTwoTermSumClique.IsRegularCN k h₁ h₂ v)) →               instLENat.le R.card 7",
+      "ZeckendorfTwoTermSumClique.sporadic_card_le_three": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           instLTNat.lt h₂ (Nat.fib k) →             ∀ (U : Finset Nat),               (∀ (v : Nat),                   SetLike.instMembership.mem U v →                     And (instLTNat.lt v (Nat.fib k))                       (And (Not (ZeckendorfTwoTermSumClique.IsRegularCN k h₁ h₂ v))                         (And (ZeckendorfTwoTermSumClique.WindowRep k (instHAdd.hAdd v h₁))                           (ZeckendorfTwoTermSumClique.WindowRep k (instHAdd.hAdd v h₂))))) →                 instLENat.le U.card 3",
+      "ZeckendorfTwoTermSumClique.fibSum_window_rep": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (n : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) n →         instLTNat.lt n (instHMul.hMul 2 (Nat.fib k)) →           ZeckendorfTwoTermSumClique.IsFibSum n →             Exists fun t =>               Exists fun s =>                 And (instLENat.le (instHSub.hSub k 2) t)                   (And (instLENat.le t (instHAdd.hAdd k 1))                     (And (instLENat.le s t) (Eq n (instHAdd.hAdd (Nat.fib t) (Nat.fib s)))))",
+      "ZeckendorfTwoTermSumClique.top_pair_common_card_le_ten": "∀ (k : Nat),   instLENat.le 9 k →     ∀ (h₁ h₂ : Nat),       instLENat.le (Nat.fib (instHSub.hSub k 1)) h₁ →         instLTNat.lt h₁ h₂ →           instLTNat.lt h₂ (Nat.fib k) →             ∀ (T : Finset Nat),               (∀ (v : Nat),                   SetLike.instMembership.mem T v →                     And (instLTNat.lt v (Nat.fib k))                       (And (ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd v h₁))                         (ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd v h₂)))) →                 instLENat.le T.card 10",
+      "ZeckendorfTwoTermSumClique.isFibSumClique_of_isZeckTwoSumClique": "∀ {k : Nat} {S : Finset Nat},   ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → ZeckendorfTwoTermSumClique.IsFibSumClique k S",
+      "ZeckendorfTwoTermSumClique.card_le_twelve_of_two_top": "∀ {k : Nat},   instLENat.le 9 k →     ∀ {S : Finset Nat},       ZeckendorfTwoTermSumClique.IsFibSumClique k S →         ∀ {a b : Nat},           SetLike.instMembership.mem S a →             SetLike.instMembership.mem S b →               instLENat.le (Nat.fib (instHSub.hSub k 1)) a → instLTNat.lt a b → instLENat.le S.card 12",
+      "ZeckendorfTwoTermSumClique.fibSumClique_card_le_of_colouring": "∀ {k m : Nat} (c : Nat → Nat),   (∀ (a : Nat), instLTNat.lt a (Nat.fib k) → instLTNat.lt (c a) m) →     (∀ (a b : Nat),         instLTNat.lt a (Nat.fib k) →           instLTNat.lt b (Nat.fib k) →             Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b)) →       ∀ {S : Finset Nat}, ZeckendorfTwoTermSumClique.IsFibSumClique k S → instLENat.le S.card m",
+      "ZeckendorfTwoTermSumClique.level_colouring_nine": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 9) → instLTNat.lt (c a) 8)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 9) →         instLTNat.lt b (Nat.fib 9) → Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
+      "ZeckendorfTwoTermSumClique.level_colouring_ten": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 10) → instLTNat.lt (c a) 9)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 10) →         instLTNat.lt b (Nat.fib 10) → Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
+      "ZeckendorfTwoTermSumClique.level_colouring_eleven": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 11) → instLTNat.lt (c a) 10)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 11) →         instLTNat.lt b (Nat.fib 11) → Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
+      "ZeckendorfTwoTermSumClique.level_colouring_twelve": "Exists fun c =>   And (∀ (a : Nat), instLTNat.lt a (Nat.fib 12) → instLTNat.lt (c a) 11)     (∀ (a b : Nat),       instLTNat.lt a (Nat.fib 12) →         instLTNat.lt b (Nat.fib 12) → Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
+      "ZeckendorfTwoTermSumClique.small_level_colouring": "∀ (K : Nat),   instLENat.le 9 K →     instLENat.le K 12 →       Exists fun c =>         And (∀ (a : Nat), instLTNat.lt a (Nat.fib K) → instLTNat.lt (c a) (instHSub.hSub K 1))           (∀ (a b : Nat),             instLTNat.lt a (Nat.fib K) →               instLTNat.lt b (Nat.fib K) →                 Ne a b → ZeckendorfTwoTermSumClique.IsFibSum (instHAdd.hAdd a b) → Ne (c a) (c b))",
+      "ZeckendorfTwoTermSumClique.fibSumClique_card_le_small": "∀ (k : Nat),   instLENat.le 8 k →     instLENat.le k 12 →       ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsFibSumClique k S → instLENat.le S.card (instHSub.hSub k 1)",
+      "ZeckendorfTwoTermSumClique.isFibSumClique_filter_lt": "∀ {k : Nat} {S : Finset Nat},   ZeckendorfTwoTermSumClique.IsFibSumClique (instHAdd.hAdd k 1) S →     ZeckendorfTwoTermSumClique.IsFibSumClique k (Finset.filter (fun x => instLTNat.lt x (Nat.fib k)) S)",
+      "ZeckendorfTwoTermSumClique.fibSumClique_card_le_large": "∀ (k : Nat),   instLENat.le 12 k →     ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsFibSumClique k S → instLENat.le S.card (instHSub.hSub k 1)",
+      "ZeckendorfTwoTermSumClique.fibSumClique_card_le": "∀ (k : Nat),   instLENat.le 8 k →     ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsFibSumClique k S → instLENat.le S.card (instHSub.hSub k 1)",
+      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "∀ (k : Nat),   instLENat.le 8 k →     ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → instLENat.le S.card (instHSub.hSub k 1)"
+    },
+    "trusted_definition_surface": [
+      "ZeckendorfTwoTermSumClique.IsFibSum (ZeckendorfTwoTermSumClique.Main)",
+      "ZeckendorfTwoTermSumClique.IsFibSumClique (ZeckendorfTwoTermSumClique.Main)",
+      "ZeckendorfTwoTermSumClique.IsRegularCN (ZeckendorfTwoTermSumClique.Main)",
+      "ZeckendorfTwoTermSumClique.IsRegularCNAt (ZeckendorfTwoTermSumClique.Main)",
+      "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.M002.zrCol8 (ZeckendorfTwoTermSumClique.M002)",
+      "ZeckendorfTwoTermSumClique.M002.zrCol8Check (ZeckendorfTwoTermSumClique.M002)",
+      "ZeckendorfTwoTermSumClique.M002.zrW10 (ZeckendorfTwoTermSumClique.M002)",
+      "ZeckendorfTwoTermSumClique.M006.zrCol10 (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.M006.zrCol11 (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.M006.zrCol12 (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.M006.zrCol9 (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.M006.zrColCheck (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.M006.zrColRange (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.M006.zrW10 (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.M006.zrW11 (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.M006.zrW12 (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.M006.zrW9 (ZeckendorfTwoTermSumClique.M006)",
+      "ZeckendorfTwoTermSumClique.WindowRep (ZeckendorfTwoTermSumClique.Main)",
+      "ZeckendorfTwoTermSumClique.maxFibFast (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.maxFibFast._f (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.maxFibFast.match_1 (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.maxFibLe (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.maxFibLoop (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.maxFibLoop._unary (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.maxFibLoop._unary._proof_1 (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.zeckFast (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.zeckFast._f (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.zeckFast.match_1 (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.zeckWeight (ZeckendorfTwoTermSumClique.Defs)",
+      "ZeckendorfTwoTermSumClique.zeckWeight._proof_1 (ZeckendorfTwoTermSumClique.Defs)"
+    ],
+    "custom_definition_count": 31,
+    "spec_comparator_checked": 8,
+    "spec_mismatches": []
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "∀ (k : ℕ), 8 ≤ k → ∀ (S : Finset ℕ), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → S.card ≤ k - 1",
+      "ZeckendorfTwoTermSumClique.fibSet_sharp": "∀ (k : ℕ), 2 ≤ k → ∃ (S : Finset ℕ), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S ∧ S.card = k - 1",
+      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": "∃ (S : Finset ℕ), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 7 S ∧ S.card = 7"
+    },
+    "statement_sha256": {
+      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "479fde68150705ca4517d4e838a3fb59f7d62ae6cc4f9a717f27a6c5762e8dc2",
+      "ZeckendorfTwoTermSumClique.fibSet_sharp": "828ab2b7552fa5676d1d7004d014289bd5f4cc39d0a04fe3390e387d4e2be1da",
+      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": "2bc27c7cef3baedb6a5502ed473b90be4c5c7013dd7de8c40673231bbf308eef"
+    },
+    "binders": {
+      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": 4,
+      "ZeckendorfTwoTermSumClique.fibSet_sharp": 2,
+      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": 0
+    },
+    "nonvacuity": {
+      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "∃ (k : ℕ) (_ : 8 ≤ k) (S : Finset ℕ) (_ : ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S), True",
+      "ZeckendorfTwoTermSumClique.fibSet_sharp": "∃ (k : ℕ) (_ : 2 ≤ k), True",
+      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": "True"
+    },
+    "witnesses": {
+      "ZeckendorfTwoTermSumClique.fibSet_sharp": [
+        "ZeckendorfTwoTermSumClique.fibSet_sharp_nonvacuous"
+      ],
+      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": [],
+      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": [
+        "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound_nonvacuous"
+      ]
+    },
+    "surface": [
+      "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique",
+      "ZeckendorfTwoTermSumClique.zeckWeight",
+      "ZeckendorfTwoTermSumClique.maxFibLe",
+      "ZeckendorfTwoTermSumClique.maxFibLoop"
+    ],
+    "domain_model_surface": [
+      "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique",
+      "ZeckendorfTwoTermSumClique.zeckWeight",
+      "ZeckendorfTwoTermSumClique.maxFibLe",
+      "ZeckendorfTwoTermSumClique.maxFibLoop"
+    ],
+    "footguns": [
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZeckendorfTwoTermSumClique.fibSet_sharp",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZeckendorfTwoTermSumClique.zeckWeight",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZeckendorfTwoTermSumClique.zeckWeight.eq_def",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      },
+      {
+        "file": "Challenge",
+        "line": null,
+        "kind": "nat_truncating_sub",
+        "declaration": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "source": "kernel"
+      }
+    ],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : 8 ≤ k) (S : Finset ℕ) (_ : ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.zeckWeight"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_zeckWeight_11",
+        "statement": "ZeckendorfTwoTermSumClique.zeckWeight 11 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.maxFibLe"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10",
+        "statement": "ZeckendorfTwoTermSumClique.maxFibLe 10 = 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_oob",
+        "statement": "¬ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 8 {21}"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "ZeckendorfTwoTermSumClique.fibSet_sharp_nonvacuous",
+        "statement": "∃ (k : ℕ) (_ : 2 ≤ k), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.maxFibLoop"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10_ne_13",
+        "statement": "ZeckendorfTwoTermSumClique.maxFibLoop 10 1 1 ≠ 13"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.zeckWeight"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12_ne_two",
+        "statement": "ZeckendorfTwoTermSumClique.zeckWeight 12 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_weight3",
+        "statement": "¬ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 8 {4, 8}"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.zeckWeight"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_zeckWeight_zero",
+        "statement": "ZeckendorfTwoTermSumClique.zeckWeight 0 = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.maxFibLoop"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10",
+        "statement": "ZeckendorfTwoTermSumClique.maxFibLoop 10 1 1 = 8"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.maxFibLe"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10_ne_13",
+        "statement": "ZeckendorfTwoTermSumClique.maxFibLe 10 ≠ 13"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.maxFibLe"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_maxFibLe_zero",
+        "statement": "ZeckendorfTwoTermSumClique.maxFibLe 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.zeckWeight"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12",
+        "statement": "ZeckendorfTwoTermSumClique.zeckWeight 12 = 3"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique"
+        ],
+        "name": "ZeckendorfTwoTermSumClique.sanity_isZeckTwoSumClique_k8_nonfib",
+        "statement": "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 8 {0, 1, 3, 5, 8, 10, 13}"
+      }
+    ]
   }
 }
