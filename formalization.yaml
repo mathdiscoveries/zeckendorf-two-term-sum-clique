@@ -45,7 +45,7 @@ sources:
     location: "https://arxiv.org/abs/1710.10303"
     relationship: background
     author_endorsement: n/a
-    note: "Full text read (arXiv:1710.10303, 2017). Theorem 19 proves the weight-1 Fibonacci-sum graph G_n (edges u + v = F_i) is bipartite and hence has clique number 2; does not study two-term sums."
+    note: "Full text read (arXiv:1710.10303, 2017). Theorem 19 proves the weight-1 Fibonacci-sum graph G_n on the positive vertices {1, ..., n} (edges u + v = F_i) is bipartite and hence has clique number at most 2; with vertex 0 allowed, as in this package, {0, 1, 2} has pairwise sums 1, 2, 3 and is a triangle in the weight-1 graph; does not study two-term sums."
   - title: "Spanning paths in Fibonacci-sum graphs"
     authors:
       - "Kyle Fox"
@@ -198,12 +198,12 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems posed the threshold bound, constructed the proper colourings for 8 <= k <= 12 and the top-layer common-neighbour induction, wrote the Lean 4 formalization, and performed cross-family statement-fidelity checks (raw prompt transcripts are unrecorded in the standalone release); mechanical proof checking was performed by the Lean 4 kernel (lake build, decide +kernel certificate replay, ZeckendorfTwoTermSumClique/Verify.lean axiom checks, and ZeckendorfTwoTermSumClique/Sanity.lean checks); the package is configured for the Palomar Comparator (comparator.json), but no Palomar Comparator replay has been run."
+      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems posed the threshold bound, constructed the proper colourings for 8 <= k <= 12 and the top-layer common-neighbour induction, wrote the Lean 4 formalization, and performed automated statement-fidelity checks (raw prompt transcripts are unrecorded in the standalone release); mechanical proof checking was performed by the Lean 4 kernel (lake build, decide +kernel certificate replay, ZeckendorfTwoTermSumClique/Verify.lean axiom checks, and ZeckendorfTwoTermSumClique/Sanity.lean checks); the package is configured for the Palomar Comparator (comparator.json), but no Palomar Comparator replay has been run."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "ephemeral cloud build"
-      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems posed the bound, proved the colouring certificates and top-layer induction, packaged the standalone Lean 4 library, and ran cross-family statement-fidelity checks."
+      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems posed the bound, proved the colouring certificates and top-layer induction, packaged the standalone Lean 4 library, and ran automated statement-fidelity checks."
   spend_usd: "not tracked"
   notes: "Generated and checked by AI systems. Role split: human maintainer directed problem selection, workflow operation, and release curation; autonomous AI systems handled problem formulation, colouring search, Lean 4 formalization, and automated statement-fidelity checks; the Lean 4 kernel (lake build, decide +kernel replay, ZeckendorfTwoTermSumClique/Verify.lean, ZeckendorfTwoTermSumClique/Sanity.lean) performs mechanical checking; the package is configured for the Palomar Comparator, but no Palomar Comparator replay has been run. No human mathematician has yet refereed the proof."
 
@@ -214,7 +214,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Mechanically verified by a full-kernel Lean 4.35.0 build (3 of 3 compared theorems in Solution.lean / comparator.json, 68 public library theorems in ZeckendorfTwoTermSumClique/Verify.lean, 14 witness and definition tests in ZeckendorfTwoTermSumClique/Sanity.lean, zero sorry outside Challenge.lean's 3 specification placeholders, zero native_decide, standard axioms only). An automated cross-family statement-fidelity assessment recorded in ZeckendorfTwoTermSumClique/fidelity.json examined all 3 formal theorem statements, all 4 Trusted Definition Surface definitions (maxFibLoop, maxFibLe, zeckWeight, IsZeckTwoSumClique), all 5 natural-subtraction footgun entries, and both hypothesis-satisfiability witnesses (with k7_exceeds_bound zero-binder), confirming 3 of 3 exact claims with 0 blocking reds and 1 disclosed totalization qualification on maxFibLe at n = 0. No human mathematician has yet refereed the proof."
+  notes: "Mechanically verified by a full-kernel Lean 4.35.0 build (3 of 3 compared theorems in Solution.lean / comparator.json, 68 public library theorems in ZeckendorfTwoTermSumClique/Verify.lean, 14 witness and definition tests in ZeckendorfTwoTermSumClique/Sanity.lean, zero sorry outside Challenge.lean's 3 specification placeholders, zero native_decide, standard axioms only). An automated statement-fidelity assessment recorded in ZeckendorfTwoTermSumClique/fidelity.json (which does not identify the model families that ran it) examined all 3 formal theorem statements, all 4 Trusted Definition Surface definitions (maxFibLoop, maxFibLe, zeckWeight, IsZeckTwoSumClique), all 5 natural-subtraction footgun entries, and both hypothesis-satisfiability witnesses (with k7_exceeds_bound zero-binder), confirming 3 of 3 exact claims with 0 blocking reds and 1 disclosed totalization qualification on maxFibLe at n = 0. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ZeckendorfTwoTermSumClique"

@@ -11,14 +11,6 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "README.md",
-      "source_sha256": "9e653fe228cbe16b5aeee744ca0c1e81a75bab909fcec2248a71f02b6490bb07",
-      "source_lines": 54,
-      "reader_sha256": "bb56835e5db57d1a1c1a7a6ac5b7e664657209d7e54bcb18d9e4247853a10366",
-      "reader_lines": 56,
-      "summary": "reader checksum note added"
-    },
-    {
       "path": "ZeckendorfTwoTermSumClique/fidelity.json",
       "source_sha256": "562a81da647c7e38ceab612bc09d28ab277fc3f961cec9141888e4ec5bac76bb",
       "source_lines": 157,
@@ -36,9 +28,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "317a49b960430fd40e370bcbf1376512edd81219b64095100d29f9fca2b9fc3b",
+      "source_sha256": "43a045bed4ccd587a230d3f56ec69c1c21abe60eb9e2dcc8e195b3b9f445afe8",
       "source_lines": 227,
-      "reader_sha256": "bed24e40b50c5e94d005e9e82c21a0d325b7099c795e7c8dda9046ee03032da1",
+      "reader_sha256": "60949acec49d4a4cdfbd874743eb188eec6213370be7e4639adfb1fb674221b0",
       "reader_lines": 227,
       "summary": "standalone reader metadata export"
     }
