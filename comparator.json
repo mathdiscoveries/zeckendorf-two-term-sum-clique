@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound",
+    "ZeckendorfTwoTermSumClique.fibSet_sharp",
+    "ZeckendorfTwoTermSumClique.k7_exceeds_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

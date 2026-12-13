@@ -1,0 +1,111 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exact k >= 8 Threshold for Pairwise Two-Term Zeckendorf-Sum Cliques Below F_k",
+  "description": "For the Fibonacci sequence F_0 = 0, F_1 = 1, F_{n+2} = F_n + F_{n+1}, let zeckWeight(n) be the Zeckendorf Hamming weight (OEIS A007895), computed by greedy subtraction of maxFibLe n for n >= 1, with unused totalization maxFibLe 0 = 1 and zeckWeight 0 = 0. This pure-kernel Lean 4 package proves the exact threshold k >= 8 across 3 compared theorems: for every k >= 8 and finite S subset {0, ..., F_k - 1} with zeckWeight(a + b) <= 2 for distinct a, b in S, |S| <= k - 1; a clique of size k - 1 exists for every k >= 2 via {0, F_2, ..., F_{k-1}}; and k = 7 fails via a size-7 clique. The proof combines proper (k - 1)-colourings for 8 <= k <= 12 with a top-layer common-neighbour bound (<= 10) for k >= 12, using standard axioms only. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/zeckendorf-two-term-sum-clique",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics",
+    "math.CO",
+    "number theory",
+    "math.NT",
+    "Zeckendorf representation",
+    "Fibonacci numbers",
+    "MSC 2020: 11B39",
+    "MSC 2020: 05D05",
+    "MSC 2020: 68V20"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/zeckendorf-two-term-sum-clique",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1710.10303",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://zbmath.org/1351.05215",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1802.02452",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1009.5360",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://oeis.org/A084176",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://oeis.org/A007895",
+      "relation": "references",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0012-365X(78)90053-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/978-3-030-11509-8_6",
+      "relation": "references",
+      "resource_type": "publication-section"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2002.03705",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2206.10356",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2302.08303",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1811.10503",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2605.00040",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.39314",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2611.00973",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}

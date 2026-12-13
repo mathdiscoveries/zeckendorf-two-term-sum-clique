@@ -1,0 +1,90 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique",
+      "type": "ℕ → Finset ℕ → Prop",
+      "value": "fun (k : ℕ) (S : Finset ℕ) =>\n  (∀ a ∈ S, a < Nat.fib k) ∧ ∀ a ∈ S, ∀ b ∈ S, a ≠ b → ZeckendorfTwoTermSumClique.zeckWeight (a + b) ≤ 2"
+    },
+    {
+      "kind": "def",
+      "name": "ZeckendorfTwoTermSumClique.maxFibLe",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => ZeckendorfTwoTermSumClique.maxFibLoop n 1 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "ZeckendorfTwoTermSumClique.maxFibLoop.eq_1",
+          "statement": "∀ (n a b : ℕ), ZeckendorfTwoTermSumClique.maxFibLoop n a b = if b ≤ n ∧ 0 < a then ZeckendorfTwoTermSumClique.maxFibLoop n b (a + b) else a"
+        }
+      ],
+      "kind": "def",
+      "name": "ZeckendorfTwoTermSumClique.maxFibLoop",
+      "type": "ℕ → ℕ → ℕ → ℕ",
+      "value": "fun (n a b : ℕ) => ZeckendorfTwoTermSumClique.maxFibLoop._unary n ⟨a, b⟩"
+    },
+    {
+      "equations": [
+        {
+          "name": "ZeckendorfTwoTermSumClique.zeckWeight.eq_1",
+          "statement": "∀ (n : ℕ), ZeckendorfTwoTermSumClique.zeckWeight n = if n = 0 then 0 else 1 + ZeckendorfTwoTermSumClique.zeckWeight (n - ZeckendorfTwoTermSumClique.maxFibLe n)"
+        }
+      ],
+      "kind": "def",
+      "name": "ZeckendorfTwoTermSumClique.zeckWeight",
+      "type": "ℕ → ℕ",
+      "value": "WellFounded.Nat.fix (fun (x : ℕ) => x)\n  fun (n : ℕ) (a : (y : ℕ) → InvImage (fun (x1 x2 : ℕ) => x1 < x2) (fun (x : ℕ) => x) y n → ℕ) =>\n  if h : n = 0 then 0 else 1 + a (n - ZeckendorfTwoTermSumClique.maxFibLe n) ⋯"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ZeckendorfTwoTermSumClique.fibSet_sharp",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZeckendorfTwoTermSumClique.zeckWeight",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZeckendorfTwoTermSumClique.zeckWeight.eq_def",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "ZeckendorfTwoTermSumClique.fibSet_sharp",
+      "statement": "∀ (k : ℕ), 2 ≤ k → ∃ (S : Finset ℕ), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S ∧ S.card = k - 1",
+      "statement_sha256": "828ab2b7552fa5676d1d7004d014289bd5f4cc39d0a04fe3390e387d4e2be1da"
+    },
+    {
+      "name": "ZeckendorfTwoTermSumClique.k7_exceeds_bound",
+      "statement": "∃ (S : Finset ℕ), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 7 S ∧ S.card = 7",
+      "statement_sha256": "2bc27c7cef3baedb6a5502ed473b90be4c5c7013dd7de8c40673231bbf308eef"
+    },
+    {
+      "name": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound",
+      "statement": "∀ (k : ℕ), 8 ≤ k → ∀ (S : Finset ℕ), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → S.card ≤ k - 1",
+      "statement_sha256": "479fde68150705ca4517d4e838a3fb59f7d62ae6cc4f9a717f27a6c5762e8dc2"
+    }
+  ]
+}

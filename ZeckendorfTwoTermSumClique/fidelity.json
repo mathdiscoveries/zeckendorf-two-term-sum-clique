@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "target": "ZeckendorfTwoTermSumClique",
+  "spec_module": "Challenge",
+  "discipline": "pure-math",
+  "sources_sha256": "01e8293e6c839746a42fd6d505660f545725fba7f9ff495e61ecb8c840f608c6",
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "open_problems": [],
+  "claims": [
+    {
+      "claim_id": "main_upper_bound",
+      "informal_statement": "For every integer `k ≥ 8` and every finite subset `S ⊆ {0, 1, ..., F_k - 1}` such that `zeckWeight (a + b) ≤ 2` for all distinct `a, b ∈ S`, the cardinality of `S` satisfies `|S| ≤ k - 1`.",
+      "lean_theorem": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound",
+      "lean_statement_sha256": "479fde68150705ca4517d4e838a3fb59f7d62ae6cc4f9a717f27a6c5762e8dc2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Challenge.lean, zeckendorf_two_term_sum_clique_bound, has four leading binders for k, its lower bound, S and its clique proof. IsZeckTwoSumClique requires every member below F_k and weight at most two for each distinct pair. The integer guard in the informal claim ledger excludes negative indices, and 8 ≤ k makes k - 1 the ordinary predecessor. Main.lean, fibSumClique_card_le_large, supplies induction beyond the finite colouring cases. Sanity.lean, zeckendorf_two_term_sum_clique_bound_nonvacuous, uses fibSet_sharp at eight.",
+      "nonvacuous_witness": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound_nonvacuous"
+    },
+    {
+      "claim_id": "universal_sharpness",
+      "informal_statement": "For every integer `k ≥ 2`, there exists a finite subset `S ⊆ {0, 1, ..., F_k - 1}` satisfying `IsZeckTwoSumClique k S` with `|S| = k - 1` (witnessed by the canonical Fibonacci set `{0, F_2, F_3, ..., F_{k-1}}`).",
+      "lean_theorem": "ZeckendorfTwoTermSumClique.fibSet_sharp",
+      "lean_statement_sha256": "828ab2b7552fa5676d1d7004d014289bd5f4cc39d0a04fe3390e387d4e2be1da",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Challenge.lean, fibSet_sharp, quantifies over every natural k with 2 ≤ k, then asks for a finite clique of exactly k - 1 members. This guard includes every integer in the ledger’s range and ensures ordinary subtraction. Defs.lean, fibSet_sharp, supplies the witness inside its proof by inserting zero into the Fibonacci image of Finset.Ico 2 k. This covers the singleton at k = 2. The type asserts existence without an optimality claim below eight. Sanity.lean, fibSet_sharp_nonvacuous, supplies the admissible index two.",
+      "nonvacuous_witness": "ZeckendorfTwoTermSumClique.fibSet_sharp_nonvacuous"
+    },
+    {
+      "claim_id": "threshold_sharpness_k7",
+      "informal_statement": "At `k = 7` (`F_7 = 13`), there exists a finite subset `S ⊆ {0, 1, ..., 12}` satisfying `IsZeckTwoSumClique 7 S` with `|S| = 7` (strictly exceeding `k - 1 = 6`, witnessed by `{0, 1, 2, 4, 6, 7, 9}`).",
+      "lean_theorem": "ZeckendorfTwoTermSumClique.k7_exceeds_bound",
+      "lean_statement_sha256": "2bc27c7cef3baedb6a5502ed473b90be4c5c7013dd7de8c40673231bbf308eef",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "Challenge.lean, k7_exceeds_bound, has zero leading binders and asks for a size-seven clique at the fixed level seven. The witness {0, 1, 2, 4, 6, 7, 9} occurs inside the proof in Defs.lean, k7_exceeds_bound. That proof establishes the strict member cutoff at 13 and the weight condition for every distinct pair. As stated in the informal claim ledger, this exceeds six and suffices for threshold sharpness. No maximum at seven is asserted."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ZeckendorfTwoTermSumClique.fibSet_sharp",
+      "justification": "Challenge.lean, fibSet_sharp, assumes 2 ≤ k. Thus S.card = k - 1 uses ordinary subtraction, including at the lower endpoint."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ZeckendorfTwoTermSumClique.maxFibLoop",
+      "justification": "Challenge.lean, maxFibLoop, uses n + 1 - b solely for termination. The active guard b ≤ n gives positive measure and 0 < a gives a + b > b. The next measure strictly decreases, including when the next b exceeds the bound and its measure becomes zero. The stopping branch returns a. receipt.json, spec_footguns, records this source-only flag."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ZeckendorfTwoTermSumClique.zeckWeight",
+      "justification": "Challenge.lean, zeckWeight, subtracts only for n ≠ 0. Defs.lean, maxFibLe_spec and maxFibLoop_pos, give 1 ≤ maxFibLe n ≤ n on that branch. The residual is exact and strictly smaller, and zero input returns before subtraction."
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound",
+      "justification": "Challenge.lean, zeckendorf_two_term_sum_clique_bound, binds 8 ≤ k before the cardinality inequality. Its right-hand side k - 1 is therefore the ordinary predecessor throughout the quantified domain."
+    }
+  ],
+  "omitted_internal_footgun_signoffs": 1,
+  "domain_model_checks": [
+    {
+      "decl": "ZeckendorfTwoTermSumClique.maxFibLoop",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, Fibonacci-pair helper recurrence on natural triples.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean, maxFibLoop, advances (a,b) to (b,a+b) exactly when b ≤ n and 0 < a. Otherwise it returns a, which can exceed n for arbitrary seeds. Defs.lean, maxFibLoop_spec, gives the Fibonacci meaning for consecutive Fibonacci seeds with the first positive and within range. The helper recurrence itself accepts every natural triple."
+    },
+    {
+      "decl": "ZeckendorfTwoTermSumClique.maxFibLe",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger and Defs.lean, maxFibLe_spec, largest Fibonacci value at most a positive integer.",
+      "restrictions": [
+        "The largest-Fibonacci specification holds for n ≥ 1. At n = 0 the function returns 1 as an unused totalization."
+      ],
+      "stated_in": [
+        "definition",
+        "README.md",
+        "project.description"
+      ],
+      "restriction_excerpts": [
+        "for `n ≥ 1`; returns `1` at `n = 0`, unused by `zeckWeight`",
+        "at `n = 0` it returns `1` as an unused totalization value",
+        "for n >= 1, with unused totalization maxFibLe 0 = 1 and zeckWeight 0 = 0"
+      ],
+      "fidelity": "qualified",
+      "notes": "Challenge.lean, maxFibLe, starts at (1,1). Defs.lean, maxFibLe_spec, brackets every positive input between the selected Fibonacci value and the next. Sanity.lean, sanity_maxFibLe_zero, attests the exceptional result. Challenge.lean, zeckWeight, bypasses the helper at zero."
+    },
+    {
+      "decl": "ZeckendorfTwoTermSumClique.zeckWeight",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger and formalization.yaml, project.description, greedy count of non-consecutive Fibonacci summands.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean, zeckWeight, represents the empty expansion at zero. For positive input, Defs.lean, maxFibLe_spec and maxFibLoop_pos, justify removing one eligible positive largest term. The upper bracket and the Fibonacci recurrence in the informal claim ledger leave a remainder below the preceding Fibonacci value, hence the greedy gap. The canonical zero weight adds no domain restriction."
+    },
+    {
+      "decl": "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique",
+      "discipline": "pure-math",
+      "canonical_reference": "The informal claim ledger, finite subsets of [0,F_k) with weight at most two for sums of unequal members.",
+      "restrictions": [],
+      "stated_in": [],
+      "restriction_excerpts": [],
+      "fidelity": "exact",
+      "notes": "Challenge.lean, IsZeckTwoSumClique, imposes the cutoff on members, quantifies over both members and tests a ≠ b. Small sets satisfy the pair condition vacuously by design. Sanity.lean, sanity_isZeckTwoSumClique_k8_nonfib, sanity_not_isZeckTwoSumClique_weight3 and sanity_not_isZeckTwoSumClique_oob distinguish acceptance, excess weight and an excluded endpoint."
+    }
+  ],
+  "external_hypotheses": [],
+  "scope": {
+    "summary": "All 3 compared theorems are exact as stated in the informal claim ledger and Challenge.lean: the universal k ≥ 8 upper bound, universal existence of a size-(k − 1) clique for k ≥ 2, and threshold sharpness by existence at the fixed k = 7. Coverage comprises 4 definitions, 4 domain-model checks, 5 footgun sign-offs, 2 non-vacuity witnesses (1 zero-binder theorem), 12 Sanity definition tests and 68 library declarations verified in Verify.lean (receipt.json, spec_footguns, kernel_fidelity.binders, sanity and print_axioms_statements).",
+    "disclosures": [
+      "The computation ban was observed. No mathematical search, enumeration, numerical experiment, sequence simulation or arithmetic replay was used.",
+      "No Lean build or direct Lean invocation was performed. Kernel coverage is attributed to receipt.json, mode, status, sanity and print_axioms_statements."
+    ]
+  }
+}

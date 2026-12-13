@@ -1,0 +1,227 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact k >= 8 Threshold for Pairwise Two-Term Zeckendorf-Sum Cliques Below F_k"
+  description: >-
+    For the Fibonacci sequence F_0 = 0, F_1 = 1, F_{n+2} = F_n + F_{n+1}, let
+    zeckWeight(n) be the Zeckendorf Hamming weight (OEIS A007895), computed by
+    greedy subtraction of maxFibLe n for n >= 1, with unused totalization
+    maxFibLe 0 = 1 and zeckWeight 0 = 0. This pure-kernel Lean 4 package proves the exact threshold k >= 8 across 3 compared theorems: for every k >= 8 and
+    finite S subset {0, ..., F_k - 1} with zeckWeight(a + b) <= 2 for distinct
+    a, b in S, |S| <= k - 1; a clique of size k - 1 exists for every k >= 2 via {0, F_2, ..., F_{k-1}};
+    and k = 7 fails via a size-7 clique. The proof combines proper
+    (k - 1)-colourings for 8 <= k <= 12 with a top-layer common-neighbour bound
+    (<= 10) for k >= 12, using standard axioms only. Generated and checked by
+    AI systems. No human mathematician has yet refereed the proof.
+    https://mathdiscoveries.org/results/zeckendorf-two-term-sum-clique
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B39", "05D05", "68V20"]
+
+sources:
+  - title: "Exact k >= 8 Threshold for Pairwise Two-Term Zeckendorf-Sum Cliques Below F_k"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/zeckendorf-two-term-sum-clique"
+    type: original-proof
+    location: "https://mathdiscoveries.org/results/zeckendorf-two-term-sum-clique"
+    relationship: other
+    author_endorsement: participated
+    note: "Companion archive entry. The main upper bound was not found in the searches logged. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Properties of the Fibonacci-sum graph"
+    authors:
+      - "A. Arman"
+      - "D. S. Gunderson"
+      - "P. C. Li"
+    id: "https://arxiv.org/abs/1710.10303"
+    type: paper
+    location: "https://arxiv.org/abs/1710.10303"
+    relationship: background
+    author_endorsement: n/a
+    note: "Full text read (arXiv:1710.10303, 2017). Theorem 19 proves the weight-1 Fibonacci-sum graph G_n (edges u + v = F_i) is bipartite and hence has clique number 2; does not study two-term sums."
+  - title: "Spanning paths in Fibonacci-sum graphs"
+    authors:
+      - "Kyle Fox"
+      - "William B. Kinnersley"
+      - "Daniel McDonald"
+      - "Nathan Orlow"
+      - "Gregory J. Puleo"
+    id: "https://zbmath.org/1351.05215"
+    type: paper
+    location: "https://zbmath.org/1351.05215"
+    relationship: background
+    author_endorsement: n/a
+    note: "Fibonacci Quart. 52 (2014), 46-49 (Zbl 1351.05215; open-access PDF read in full). Studies Hamiltonian paths in the weight-1 Fibonacci-sum graph."
+  - title: "Some Properties of Fibonacci-Sum Set-Graphs"
+    authors:
+      - "Eunice G. Mphako-Banda"
+      - "Johan Kok"
+      - "Sudev Naduvath"
+    id: "https://arxiv.org/abs/1802.02452"
+    type: paper
+    location: "https://arxiv.org/abs/1802.02452"
+    relationship: background
+    author_endorsement: n/a
+    note: "Full text read (arXiv:1802.02452, 2018). Studies set-graph variants of the weight-1 Fibonacci-sum graph."
+  - title: "Extremal orders of the Zeckendorf sum of digits of powers"
+    authors:
+      - "Thomas Stoll"
+    id: "https://arxiv.org/abs/1009.5360"
+    type: paper
+    location: "https://arxiv.org/abs/1009.5360"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:1009.5360 (2010; Section 1 read). States that the Zeckendorf weight s_F(n) equals the minimal number of Fibonacci numbers summing to n, which underlies the weight-at-most-2 bridge lemma."
+  - title: "OEIS A084176: Sums of two Fibonacci numbers (allowing 0 as a summand)"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A084176"
+    type: other
+    location: "https://oeis.org/A084176"
+    relationship: background
+    author_endorsement: n/a
+    note: "Full entry read. Enumerates the target sumset of integers with Zeckendorf weight at most 2."
+  - title: "OEIS A007895: Number of terms in the Zeckendorf representation of n"
+    authors:
+      - "OEIS Foundation Inc."
+    id: "https://oeis.org/A007895"
+    type: other
+    location: "https://oeis.org/A007895"
+    relationship: background
+    author_endorsement: n/a
+    note: "Full entry read, including A. Worley's 2015 comment noting that a(n) equals the minimum number of Fibonacci numbers summing to n regardless of adjacency or duplication (credited prior observation behind the weight-to-sum bridge)."
+  - title: "On additive partitions of integers"
+    authors:
+      - "Krishnaswami Alladi"
+      - "Paul Erdos"
+      - "Verner E. Hoggatt"
+    id: "https://doi.org/10.1016/0012-365X(78)90053-5"
+    type: paper
+    location: "https://doi.org/10.1016/0012-365X(78)90053-5"
+    relationship: background
+    author_endorsement: n/a
+    note: "Discrete Math. 22 (1978), 201-211. Unique two-class Fibonacci-avoiding partition behind weight-1 bipartiteness (paywalled original unread; Scholar abstract snippet only)."
+  - title: "On m-Bonacci-Sum Graphs"
+    authors:
+      - "Kalpana Mahalingam"
+      - "Helda Princy Rajendran"
+    id: "https://doi.org/10.1007/978-3-030-11509-8_6"
+    type: paper
+    location: "https://doi.org/10.1007/978-3-030-11509-8_6"
+    relationship: background
+    author_endorsement: n/a
+    note: "CALDAM 2019, Springer LNCS. Generalizes weight-1 Fibonacci-sum graphs to m-bonacci sums (Springer chapter unread; snippet only)."
+  - title: "Fibonacci Plays Billiards"
+    authors:
+      - "Elwyn Berlekamp"
+      - "Richard K. Guy"
+    id: "https://arxiv.org/abs/2002.03705"
+    type: paper
+    location: "https://arxiv.org/abs/2002.03705"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2002.03705 (2020). Hamiltonian chains with adjacent sums equal to a single Fibonacci number (abstract only, full text unread)."
+  - title: "Sums of Fibonacci numbers close to a power of 2"
+    authors:
+      - "Elchin Hasanalizade"
+    id: "https://arxiv.org/abs/2206.10356"
+    type: paper
+    location: "https://arxiv.org/abs/2206.10356"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2206.10356 (2022). Diophantine problem on single sums of two Fibonacci numbers close to a power of 2 (abstract only, full text unread)."
+  - title: "On sums of two Fibonacci numbers that are powers of numbers with limited Hamming weight"
+    authors:
+      - "Ingrid Vukusic"
+      - "Volker Ziegler"
+    id: "https://arxiv.org/abs/2302.08303"
+    type: paper
+    location: "https://arxiv.org/abs/2302.08303"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2302.08303 (2023). Diophantine equations for sums of two Fibonacci numbers equaling powers of bounded-Hamming-weight integers (abstract only, full text unread)."
+  - title: "On permutations of {1,...,n} and related topics"
+    authors:
+      - "Zhi-Wei Sun"
+    id: "https://arxiv.org/abs/1811.10503"
+    type: paper
+    location: "https://arxiv.org/abs/1811.10503"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:1811.10503 (2018; Zbl 1478.05006). Matchings in weight-1 power-of-2 sum graphs (abstract only, full text unread)."
+  - title: "The cardinality of a set containing the pairwise sums of a fixed number of integers"
+    authors:
+      - "Wouter van Doorn"
+    id: "https://arxiv.org/abs/2605.00040"
+    type: paper
+    location: "https://arxiv.org/abs/2605.00040"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2605.00040 (2026). Dense-set Choi-Erdos-Szemeredi problem forcing pairwise sums into A (abstract only, full text unread)."
+  - title: "The cardinality of a set containing the pairwise sums of four positive integers"
+    authors:
+      - "Wouter van Doorn"
+      - "John Erlbacher"
+    id: "https://arxiv.org/abs/2609.39314"
+    type: paper
+    location: "https://arxiv.org/abs/2609.39314"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2609.39314 (2026). Optimal constant in the dense-set pairwise-sums problem for four integers (abstract only, full text unread)."
+  - title: "The Golden Quadruple: Four Reals Whose Differences Form a Geometric Progression, Rigidity of the Golden Ratio, and a Bohr Almost Periodic Cosine Sum"
+    authors:
+      - "Michal Przybylski"
+    id: "https://arxiv.org/abs/2611.00973"
+    type: paper
+    location: "https://arxiv.org/abs/2611.00973"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2611.00973 (2026). Extremal bound for real sets whose positive pairwise differences are single powers of the golden ratio (abstract only, full text unread)."
+
+related_formalizations: []
+
+status:
+  scope: "Proves the exact k >= 8 threshold for pairwise two-term Zeckendorf-sum cliques below F_k in pure-kernel Lean 4 (v4.35.0 + Mathlib v4.35.0). All 3 compared theorems in Challenge.lean / Solution.lean / comparator.json (zeckendorf_two_term_sum_clique_bound, fibSet_sharp, k7_exceeds_bound) are proved unconditionally across 68 audited public library theorems in ZeckendorfTwoTermSumClique/Verify.lean plus 14 witness and definition tests in ZeckendorfTwoTermSumClique/Sanity.lean, with zero sorry outside Challenge.lean's 3 specification placeholders, zero native_decide, and standard axioms only."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "Human maintainer (Tyler B. Hughes) selected the problem scope, operated the automated workflow, and curated the repository without manually authoring or refereeing proofs; autonomous AI systems posed the threshold bound, constructed the proper colourings for 8 <= k <= 12 and the top-layer common-neighbour induction, wrote the Lean 4 formalization, and performed cross-family statement-fidelity checks (raw prompt transcripts are unrecorded in the standalone release); mechanical proof checking was performed by the Lean 4 kernel (lake build, decide +kernel certificate replay, ZeckendorfTwoTermSumClique/Verify.lean axiom checks, and ZeckendorfTwoTermSumClique/Sanity.lean checks); the package is configured for the Palomar Comparator (comparator.json), but no Palomar Comparator replay has been run."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "ephemeral cloud build"
+      prompting_notes: "The human author built and operated the automated discovery and formalization pipeline; AI systems posed the bound, proved the colouring certificates and top-layer induction, packaged the standalone Lean 4 library, and ran cross-family statement-fidelity checks."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: human maintainer directed problem selection, workflow operation, and release curation; autonomous AI systems handled problem formulation, colouring search, Lean 4 formalization, and automated statement-fidelity checks; the Lean 4 kernel (lake build, decide +kernel replay, ZeckendorfTwoTermSumClique/Verify.lean, ZeckendorfTwoTermSumClique/Sanity.lean) performs mechanical checking; the package is configured for the Palomar Comparator, but no Palomar Comparator replay has been run. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "maxFibLe n := maxFibLoop n 1 1 computes the largest Fibonacci number <= n for every n >= 1 (proved in maxFibLe_spec); at n = 0 it returns 1 as an unused totalization value because zeckWeight 0 = 0 branches on n = 0 before calling maxFibLe. Natural-number subtractions k - 1 in zeckendorf_two_term_sum_clique_bound and fibSet_sharp are guarded by 8 <= k and 2 <= k, and n - maxFibLe n in zeckWeight is evaluated only for n != 0 where 1 <= maxFibLe n <= n. Both sharpness theorems are existential in Challenge.lean, with explicit witnesses {0, F_2, ..., F_{k-1}} and {0, 1, 2, 4, 6, 7, 9} inside Defs.lean."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Mechanically verified by a full-kernel Lean 4.35.0 build (3 of 3 compared theorems in Solution.lean / comparator.json, 68 public library theorems in ZeckendorfTwoTermSumClique/Verify.lean, 14 witness and definition tests in ZeckendorfTwoTermSumClique/Sanity.lean, zero sorry outside Challenge.lean's 3 specification placeholders, zero native_decide, standard axioms only). An automated cross-family statement-fidelity assessment recorded in ZeckendorfTwoTermSumClique/fidelity.json examined all 3 formal theorem statements, all 4 Trusted Definition Surface definitions (maxFibLoop, maxFibLe, zeckWeight, IsZeckTwoSumClique), all 5 natural-subtraction footgun entries, and both hypothesis-satisfiability witnesses (with k7_exceeds_bound zero-binder), confirming 3 of 3 exact claims with 0 blocking reds and 1 disclosed totalization qualification on maxFibLe at n = 0. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ZeckendorfTwoTermSumClique"
+  theorems:
+    - name: "zeckendorf_two_term_sum_clique_bound"
+      informal: "For every integer k >= 8 and every finite subset S of {0, 1, ..., F_k - 1} such that zeckWeight(a + b) <= 2 for all distinct a, b in S, |S| <= k - 1."
+    - name: "fibSet_sharp"
+      informal: "For every integer k >= 2, there exists a finite subset S of {0, 1, ..., F_k - 1} satisfying IsZeckTwoSumClique k S with |S| = k - 1."
+    - name: "k7_exceeds_bound"
+      informal: "At k = 7 (F_7 = 13), there exists a finite subset S of {0, 1, ..., 12} satisfying IsZeckTwoSumClique 7 S with |S| = 7 (strictly exceeding k - 1 = 6)."
