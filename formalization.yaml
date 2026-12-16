@@ -23,7 +23,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.NT"]
-  msc2020: ["11B39", "05D05", "68V20"]
+  msc2020: ["11B39", "05D05"]
 
 sources:
   - title: "Exact k >= 8 Threshold for Pairwise Two-Term Zeckendorf-Sum Cliques Below F_k"

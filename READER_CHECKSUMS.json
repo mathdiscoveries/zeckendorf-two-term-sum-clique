@@ -56,8 +56,8 @@
       "path": "ZeckendorfTwoTermSumClique/fidelity.json",
       "source_sha256": "8e345d8147c14e67f2a2cf3764ad6c5ffaf6667af262805e7a95e2afc761e193",
       "source_lines": 161,
-      "reader_sha256": "ceceb4808146d4caac5cb534f266cd4ce2161d2d13782a98e65bbaac526c0a71",
-      "reader_lines": 125,
+      "reader_sha256": "6061ab0ccfc4184ba1a3bfc75141dd0ad35db3bb878a3d5705340155faf32b3e",
+      "reader_lines": 129,
       "summary": "standalone reader metadata export"
     },
     {
@@ -70,9 +70,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "43a045bed4ccd587a230d3f56ec69c1c21abe60eb9e2dcc8e195b3b9f445afe8",
+      "source_sha256": "f71689d7409f7d84ff27e680ba1ca8fceeaab8b7929d0def3454530024d2ead5",
       "source_lines": 227,
-      "reader_sha256": "60949acec49d4a4cdfbd874743eb188eec6213370be7e4639adfb1fb674221b0",
+      "reader_sha256": "f9a0427b89ea1d9f537de0ba57cc0b078a0220f84e8a43e6c8e7b9b3eb408ef1",
       "reader_lines": 227,
       "summary": "standalone reader metadata export"
     }

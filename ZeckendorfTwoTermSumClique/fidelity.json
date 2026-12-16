@@ -59,11 +59,15 @@
     },
     {
       "kind": "nat_truncating_sub",
+      "declaration": "ZeckendorfTwoTermSumClique.zeckWeight.eq_def",
+      "justification": "The generated defining equation repeats the zero test of zeckWeight. Only its n ≠ 0 branch uses n − maxFibLe n, where positivity and maxFibLe_spec give 1 ≤ maxFibLe n ≤ n."
+    },
+    {
+      "kind": "nat_truncating_sub",
       "declaration": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound",
       "justification": "The premise 8 ≤ k ensures 1 ≤ k throughout the quantified bound, so k − 1 cannot underflow."
     }
   ],
-  "omitted_internal_footgun_signoffs": 1,
   "domain_model_checks": [
     {
       "decl": "ZeckendorfTwoTermSumClique.maxFibLoop",
