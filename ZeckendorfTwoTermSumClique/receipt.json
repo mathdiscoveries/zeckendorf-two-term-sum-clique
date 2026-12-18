@@ -92,7 +92,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "ZeckendorfTwoTermSumClique/Sanity.lean",
   "source_files": 11,
-  "sources_sha256": "617715b6447ff99dada1e020acb46cdb945b54228a7bddd7f1fdf85f7b16f017",
+  "sources_sha256": "2a4dd949ef4408924575e7042250ec3dd7d059133c50b389ecef95ba6357bd7b",
   "per_file_sha256": {
     "ZeckendorfTwoTermSumClique.lean": "40f47e70d6ce6d571539d8848ee7e00e5a60f95394b0c189df7d208e147934ef",
     "ZeckendorfTwoTermSumClique/Defs.lean": "1b4cf2a7ebed2bd57f803271d90f5a4bc346f7f111a9b3eed79a71d65af4d03b",
@@ -104,10 +104,10 @@
     "ZeckendorfTwoTermSumClique/M006.lean": "dca9258e3e3163c5dd5cdf53b06706f9a716ecb6021bdb5efc539246ad4e8332",
     "ZeckendorfTwoTermSumClique/Main.lean": "589003a3cc49b038ef10e7ca6e597a90012e575af539303367c7132d63189b54",
     "ZeckendorfTwoTermSumClique/Sanity.lean": "083d4f7837175a80e823624dcec83a7597a132df05719d5427f748c96af136de",
-    "ZeckendorfTwoTermSumClique/Verify.lean": "4883b71acac2318024c7e10695e81b571306aca7466ba8721e52ef3fad00521b"
+    "ZeckendorfTwoTermSumClique/Verify.lean": "5bd5c139e26cc83390b90d8d7e95cd3f84270e670b83183cc8dfb4bb4112e9ae"
   },
   "inputs_sha256": {
-    "ZeckendorfTwoTermSumClique/Verify.lean": "4883b71acac2318024c7e10695e81b571306aca7466ba8721e52ef3fad00521b",
+    "ZeckendorfTwoTermSumClique/Verify.lean": "5bd5c139e26cc83390b90d8d7e95cd3f84270e670b83183cc8dfb4bb4112e9ae",
     "ZeckendorfTwoTermSumClique.lean": "40f47e70d6ce6d571539d8848ee7e00e5a60f95394b0c189df7d208e147934ef",
     "ZeckendorfTwoTermSumClique/Defs.lean": "1b4cf2a7ebed2bd57f803271d90f5a4bc346f7f111a9b3eed79a71d65af4d03b",
     "ZeckendorfTwoTermSumClique/M001.lean": "2fa382b9e657f5e51efb2dbd07ff6b0024ce4f9b407aeef092e107188fd0de06",

@@ -11,8 +11,8 @@ public import ZeckendorfTwoTermSumClique
 /-!
 # Axiom Verification Audit (`ZeckendorfTwoTermSumClique.Verify`)
 
-Prints the Lean 4 kernel axioms used by 100% of public theorems across
-`ZeckendorfTwoTermSumClique` (`68` declarations). A clean pure-kernel audit must show
+Prints the Lean 4 kernel axioms used by the 68 explicitly listed public library theorems across
+`ZeckendorfTwoTermSumClique`. A clean pure-kernel audit must show
 ONLY Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
 -/
 

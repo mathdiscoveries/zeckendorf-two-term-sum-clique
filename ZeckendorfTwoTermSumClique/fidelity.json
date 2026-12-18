@@ -3,7 +3,7 @@
   "target": "ZeckendorfTwoTermSumClique",
   "spec_module": "Challenge",
   "discipline": "pure-math",
-  "sources_sha256": "617715b6447ff99dada1e020acb46cdb945b54228a7bddd7f1fdf85f7b16f017",
+  "sources_sha256": "2a4dd949ef4408924575e7042250ec3dd7d059133c50b389ecef95ba6357bd7b",
   "verdict": "PASS",
   "blocking_reds": 0,
   "open_problems": [],
@@ -125,5 +125,6 @@
       "I ran no Lean, Lake, Comparator, mathematical search or arithmetic replay. Kernel evidence comes from receipt.json, Verify.lean, Sanity.lean and axioms.out.",
       "Verify.lean checks 68 named library theorems and lemmas via `#print axioms`. Sanity.lean separately provides two hypothesis-satisfiability witnesses, seven positive tests and five negative tests."
     ]
-  }
+  },
+  "shipped_source_files": 11
 }

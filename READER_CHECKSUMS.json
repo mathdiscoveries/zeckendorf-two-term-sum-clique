@@ -3,14 +3,6 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
-      "path": "CITATION.cff",
-      "source_sha256": "75090249ef24538b26c82911a0caebe98b8ac575469a676e304a8aaa24da9137",
-      "source_lines": 11,
-      "reader_sha256": "a7abfdc641707d3695d732d87194233b3a2ecd6e52b784b16449c1553695a81a",
-      "reader_lines": 10,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "ZeckendorfTwoTermSumClique/Sanity.lean",
       "source_sha256": "083d4f7837175a80e823624dcec83a7597a132df05719d5427f748c96af136de",
       "source_lines": 108,
@@ -53,18 +45,35 @@
       ]
     },
     {
+      "path": "ZeckendorfTwoTermSumClique/Verify.lean",
+      "source_sha256": "5bd5c139e26cc83390b90d8d7e95cd3f84270e670b83183cc8dfb4bb4112e9ae",
+      "source_lines": 101,
+      "reader_sha256": "5bd5c139e26cc83390b90d8d7e95cd3f84270e670b83183cc8dfb4bb4112e9ae",
+      "reader_lines": 101,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "4883b71acac2318024c7e10695e81b571306aca7466ba8721e52ef3fad00521b",
+      "dossier_code_sha256": "e5fd9d27d474cb71d44e6fd9750fe326bab6e02c21f17f17a9cbaf8d9146b27b",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "ZeckendorfTwoTermSumClique/fidelity.json",
       "source_sha256": "8e345d8147c14e67f2a2cf3764ad6c5ffaf6667af262805e7a95e2afc761e193",
       "source_lines": 161,
-      "reader_sha256": "6061ab0ccfc4184ba1a3bfc75141dd0ad35db3bb878a3d5705340155faf32b3e",
-      "reader_lines": 129,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "d67d848c13c6ac5681112d94671406d76f4c20bf563253104a99652a49cabb44",
+      "reader_lines": 130,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "ZeckendorfTwoTermSumClique/receipt.json",
-      "source_sha256": "8918a336379072b1117cf216aecf4fd9fb80b864d199a015089a7c0b5a1d95b9",
-      "source_lines": 1135,
-      "reader_sha256": "0237620adea5ec947aa7ed6c80439a4ff5de9892cac2fd2f7caa5847c632deeb",
+      "source_sha256": "f7a77d579363320b3088af5dd11af56a47b4cbb16a285840cbd1f1d7e3c4528f",
+      "source_lines": 1159,
+      "reader_sha256": "68ae14be4e765a2e4ebc612c8435f06316883aaa47c75600996f27d5c3ae1c64",
       "reader_lines": 1030,
       "summary": "standalone reader metadata export"
     },
