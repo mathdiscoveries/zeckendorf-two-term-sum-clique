@@ -29,12 +29,12 @@ sources:
   - title: "Exact k >= 8 Threshold for Pairwise Two-Term Zeckendorf-Sum Cliques Below F_k"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/zeckendorf-two-term-sum-clique"
+    id: "https://doi.org/10.5281/zenodo.25498508"
     type: original-proof
-    location: "https://mathdiscoveries.org/results/zeckendorf-two-term-sum-clique"
+    location: "https://doi.org/10.5281/zenodo.25498508"
     relationship: other
     author_endorsement: participated
-    note: "Companion archive entry. The main upper bound was not found in the searches logged. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "Companion archive entry. The main upper bound was not found in the searches logged. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/zeckendorf-two-term-sum-clique."
   - title: "Properties of the Fibonacci-sum graph"
     authors:
       - "A. Arman"
