@@ -1,6 +1,6 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
   "files": [
     {
       "path": "CITATION.cff",
@@ -9,48 +9,6 @@
       "reader_sha256": "0004808229de046ec5e367e3606106f0519f8952cf2905e31206eeac59c89ae7",
       "reader_lines": 11,
       "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "ZeckendorfTwoTermSumClique/Sanity.lean",
-      "source_sha256": "083d4f7837175a80e823624dcec83a7597a132df05719d5427f748c96af136de",
-      "source_lines": 108,
-      "reader_sha256": "083d4f7837175a80e823624dcec83a7597a132df05719d5427f748c96af136de",
-      "reader_lines": 108,
-      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "46ebab1d3af58c669eeab93964c1d3da903fcc43d8e064744aa1b5ae97ac1931",
-      "dossier_code_sha256": "5fbb97ebcc336c665a24212b62629f970d55a352d54d0cdcf932abd6de9def72",
-      "dossier_doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ]
-      ]
     },
     {
       "path": "ZeckendorfTwoTermSumClique/Verify.lean",
@@ -70,28 +28,44 @@
       ]
     },
     {
+      "path": "ZeckendorfTwoTermSumClique/fidelity-packet-record.json",
+      "source_sha256": "69a0027c003b38c65f3ea8b058723d72e7554e88dad2a4391939a915c94fede5",
+      "source_lines": 63,
+      "reader_sha256": "174f17e51a948ae693a557b1bed06713ca1c798d56ed347ba527c101fd22f7d3",
+      "reader_lines": 58,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "ZeckendorfTwoTermSumClique/fidelity.json",
-      "source_sha256": "8e345d8147c14e67f2a2cf3764ad6c5ffaf6667af262805e7a95e2afc761e193",
-      "source_lines": 161,
-      "reader_sha256": "d67d848c13c6ac5681112d94671406d76f4c20bf563253104a99652a49cabb44",
-      "reader_lines": 130,
-      "summary": "standalone reader metadata export; shipped source digests recomputed"
+      "source_sha256": "8871268ed14c432c8412913896bc8b8925e76f2cd9b3d524802f2820faa71b06",
+      "source_lines": 101,
+      "reader_sha256": "542d225c882df72df6652a78636aa7ed6c029a21d08e42a521fbbd8a02d69a01",
+      "reader_lines": 80,
+      "summary": "standalone reader metadata export"
     },
     {
       "path": "ZeckendorfTwoTermSumClique/receipt.json",
-      "source_sha256": "f7a77d579363320b3088af5dd11af56a47b4cbb16a285840cbd1f1d7e3c4528f",
-      "source_lines": 1159,
-      "reader_sha256": "68ae14be4e765a2e4ebc612c8435f06316883aaa47c75600996f27d5c3ae1c64",
-      "reader_lines": 1030,
+      "source_sha256": "96b0c34b2531e1d3daada69e0ac4e817c773fde139883376aac98cec390fca7e",
+      "source_lines": 1160,
+      "reader_sha256": "cb0b75b4f777c913b8ff7d1ea996278d361b0a7c7d367b3c5419d10608c8dbef",
+      "reader_lines": 1055,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "f71689d7409f7d84ff27e680ba1ca8fceeaab8b7929d0def3454530024d2ead5",
-      "source_lines": 227,
-      "reader_sha256": "be197bc582833a26e4702dc7a6ebecb52adf5dc84a64c4ee817578bdb82199f3",
-      "reader_lines": 227,
+      "source_sha256": "240f7ea71bf4736e06826d6db7011f1ab7bb15417bbe43f8700d45d3c2e89b4d",
+      "source_lines": 226,
+      "reader_sha256": "0047f0226f0b0300b63f0e0e3d83d145ea968ce3c3e04605fc9c1f0c68db0b7b",
+      "reader_lines": 226,
       "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "489a8659fb5169bc23a7296619abe11b990382ac6cda6759915df91b4de2cdf8",
+      "source_lines": 290,
+      "reader_sha256": "fc35d902d480d22a2ea6e41dc8306b0c4510d395924775f2218335958bad1cb9",
+      "reader_lines": 290,
+      "summary": "standalone reader metadata export; reader prose normalized"
     }
   ]
 }

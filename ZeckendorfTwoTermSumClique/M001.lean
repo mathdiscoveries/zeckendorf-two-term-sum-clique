@@ -8,7 +8,7 @@ module
 
 public import ZeckendorfTwoTermSumClique.Defs
 
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
 
 /-!
 # Zeckendorf Weight `≤ 2` Means Sum of Two Fibonacci Numbers (`M001`)

@@ -9,7 +9,8 @@ module
 public import ZeckendorfTwoTermSumClique.Defs
 
 import Mathlib.Data.Finset.Range
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Set
 
 /-!
 # Base Case `k = 8` Colouring Certificate (`M002`)

@@ -15,7 +15,8 @@ public import ZeckendorfTwoTermSumClique.M005
 public import ZeckendorfTwoTermSumClique.M006
 
 import Mathlib.Data.Finset.Range
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.Lemma
 
 /-!
 # Main Universal Upper Bound (`ZeckendorfTwoTermSumClique.Main`)

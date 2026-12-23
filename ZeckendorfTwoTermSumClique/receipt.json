@@ -1,12 +1,13 @@
 {
   "status": "PASS",
   "verify_file": "ZeckendorfTwoTermSumClique/Verify.lean",
-  "print_axioms_statements": 68,
+  "declarations_verified": 68,
+  "axioms_stdout_sha256": "cfaa8fc73f79f82f4a7d2175d2454fc8291ee710c04f176707a98a344da35a1b",
   "kernel_bound": true,
   "spec_footguns": [
     {
       "file": "Challenge.lean",
-      "line": 72,
+      "line": 78,
       "kind": "nat_truncating_sub",
       "declaration": "ZeckendorfTwoTermSumClique.fibSet_sharp",
       "snippet": "∃ S : Finset ℕ, IsZeckTwoSumClique k S ∧ S.card = k - 1",
@@ -58,7 +59,7 @@
     },
     {
       "file": "Challenge.lean",
-      "line": 67,
+      "line": 73,
       "kind": "nat_truncating_sub",
       "declaration": "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound",
       "snippet": "(S : Finset ℕ) (hS : IsZeckTwoSumClique k S) : S.card ≤ k - 1",
@@ -88,564 +89,6 @@
     },
     "errors": []
   },
-  "target": "ZeckendorfTwoTermSumClique",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "ZeckendorfTwoTermSumClique/Sanity.lean",
-  "source_files": 11,
-  "sources_sha256": "2a4dd949ef4408924575e7042250ec3dd7d059133c50b389ecef95ba6357bd7b",
-  "per_file_sha256": {
-    "ZeckendorfTwoTermSumClique.lean": "40f47e70d6ce6d571539d8848ee7e00e5a60f95394b0c189df7d208e147934ef",
-    "ZeckendorfTwoTermSumClique/Defs.lean": "1b4cf2a7ebed2bd57f803271d90f5a4bc346f7f111a9b3eed79a71d65af4d03b",
-    "ZeckendorfTwoTermSumClique/M001.lean": "2fa382b9e657f5e51efb2dbd07ff6b0024ce4f9b407aeef092e107188fd0de06",
-    "ZeckendorfTwoTermSumClique/M002.lean": "f8f2d979d73f5155dca8f7fb5f256c79f2eec8794289cd840e034463abb15838",
-    "ZeckendorfTwoTermSumClique/M003.lean": "9f5f94f8ec51f3be46feb3b8a3ee63aea154098e282e46c7fce0b4913cc2b20b",
-    "ZeckendorfTwoTermSumClique/M004.lean": "f9c583debb056e9d54fba159099414c3d2850ac3f9151a17afbeda00cea0029c",
-    "ZeckendorfTwoTermSumClique/M005.lean": "e337f8e25a47aca78cfe2272e702fb809004b2b216107ef23c0f7d02101a4ce6",
-    "ZeckendorfTwoTermSumClique/M006.lean": "dca9258e3e3163c5dd5cdf53b06706f9a716ecb6021bdb5efc539246ad4e8332",
-    "ZeckendorfTwoTermSumClique/Main.lean": "589003a3cc49b038ef10e7ca6e597a90012e575af539303367c7132d63189b54",
-    "ZeckendorfTwoTermSumClique/Sanity.lean": "083d4f7837175a80e823624dcec83a7597a132df05719d5427f748c96af136de",
-    "ZeckendorfTwoTermSumClique/Verify.lean": "5bd5c139e26cc83390b90d8d7e95cd3f84270e670b83183cc8dfb4bb4112e9ae"
-  },
-  "inputs_sha256": {
-    "ZeckendorfTwoTermSumClique/Verify.lean": "5bd5c139e26cc83390b90d8d7e95cd3f84270e670b83183cc8dfb4bb4112e9ae",
-    "ZeckendorfTwoTermSumClique.lean": "40f47e70d6ce6d571539d8848ee7e00e5a60f95394b0c189df7d208e147934ef",
-    "ZeckendorfTwoTermSumClique/Defs.lean": "1b4cf2a7ebed2bd57f803271d90f5a4bc346f7f111a9b3eed79a71d65af4d03b",
-    "ZeckendorfTwoTermSumClique/M001.lean": "2fa382b9e657f5e51efb2dbd07ff6b0024ce4f9b407aeef092e107188fd0de06",
-    "ZeckendorfTwoTermSumClique/M002.lean": "f8f2d979d73f5155dca8f7fb5f256c79f2eec8794289cd840e034463abb15838",
-    "ZeckendorfTwoTermSumClique/M003.lean": "9f5f94f8ec51f3be46feb3b8a3ee63aea154098e282e46c7fce0b4913cc2b20b",
-    "ZeckendorfTwoTermSumClique/M004.lean": "f9c583debb056e9d54fba159099414c3d2850ac3f9151a17afbeda00cea0029c",
-    "ZeckendorfTwoTermSumClique/M005.lean": "e337f8e25a47aca78cfe2272e702fb809004b2b216107ef23c0f7d02101a4ce6",
-    "ZeckendorfTwoTermSumClique/M006.lean": "dca9258e3e3163c5dd5cdf53b06706f9a716ecb6021bdb5efc539246ad4e8332",
-    "ZeckendorfTwoTermSumClique/Main.lean": "589003a3cc49b038ef10e7ca6e597a90012e575af539303367c7132d63189b54",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "2f2c28521b8c788895288b93cd58d3f2d0587c89959a4dcd2a24f06cd1dc4541"
-  },
-  "per_file_code_signatures": {
-    "ZeckendorfTwoTermSumClique.lean": {
-      "code_sha256": "a6d1aa5fa7a4a73d0e168c3cbed91efbf839eb6471674f2ecd8b3430caddba9b",
-      "code_lines": 9,
-      "doc_slots": [],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/Defs.lean": {
-      "code_sha256": "be336cea34339b6cfcad9360c89daf96db3ba2282ac728341c9b09366b057ee8",
-      "code_lines": 226,
-      "doc_slots": [
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          11,
-          false,
-          "decl_doc"
-        ],
-        [
-          13,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          66,
-          false,
-          "decl_doc"
-        ],
-        [
-          130,
-          false,
-          "decl_doc"
-        ],
-        [
-          179,
-          false,
-          "decl_doc"
-        ],
-        [
-          182,
-          false,
-          "decl_doc"
-        ],
-        [
-          193,
-          false,
-          "decl_doc"
-        ],
-        [
-          198,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/M001.lean": {
-      "code_sha256": "1d8d5404c039a5528c00c6710b56339c2e9888e273bf91626524681122c15dda",
-      "code_lines": 38,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/M002.lean": {
-      "code_sha256": "26a816afb94641d4d7690d9541c0e775ae68d9a0da40dede0a4f7d24e6c5cae5",
-      "code_lines": 85,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          27,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/M003.lean": {
-      "code_sha256": "2bd6e5b43637a9ab56ed07590f543ea801bb450e65eaa81cd801784ca2a6f1fa",
-      "code_lines": 106,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          33,
-          false,
-          "decl_doc"
-        ],
-        [
-          72,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/M004.lean": {
-      "code_sha256": "f020605c5cdc6cf8adad9219553c3aadebbc5cc7d055b9f925114787c223a070",
-      "code_lines": 116,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/M005.lean": {
-      "code_sha256": "2eea1968184737d411a04e1da7fb5194d7d27a9d1fe8bae2716c6d8a34ad1372",
-      "code_lines": 82,
-      "doc_slots": [
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          7,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/M006.lean": {
-      "code_sha256": "42730d7f8dbc16da755d1652dc3352e199c64d35952761c0d65ba1e92627122c",
-      "code_lines": 132,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          64,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          82,
-          false,
-          "decl_doc"
-        ],
-        [
-          86,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/Main.lean": {
-      "code_sha256": "207b84dab1c3e4cc4c79c15f1f19d2d4a32b39361626db31227b6de295135da8",
-      "code_lines": 253,
-      "doc_slots": [
-        [
-          10,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "decl_doc"
-        ],
-        [
-          14,
-          false,
-          "decl_doc"
-        ],
-        [
-          17,
-          false,
-          "decl_doc"
-        ],
-        [
-          19,
-          false,
-          "decl_doc"
-        ],
-        [
-          41,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          46,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          155,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          174,
-          false,
-          "decl_doc"
-        ],
-        [
-          202,
-          false,
-          "decl_doc"
-        ],
-        [
-          210,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "decl_doc"
-        ],
-        [
-          221,
-          false,
-          "decl_doc"
-        ],
-        [
-          244,
-          false,
-          "decl_doc"
-        ],
-        [
-          249,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/Sanity.lean": {
-      "code_sha256": "5fbb97ebcc336c665a24212b62629f970d55a352d54d0cdcf932abd6de9def72",
-      "code_lines": 66,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          12,
-          false,
-          "mod_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "ZeckendorfTwoTermSumClique/Verify.lean": {
-      "code_sha256": "e5fd9d27d474cb71d44e6fd9750fe326bab6e02c21f17f17a9cbaf8d9146b27b",
-      "code_lines": 70,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "2f2c28521b8c788895288b93cd58d3f2d0587c89959a4dcd2a24f06cd1dc4541",
-    "lakefile.toml": "7a2479208e2904f8d95285345c9c96220c7743d6343df30a38da8a52e4d7e394"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound_nonvacuous",
-      "ZeckendorfTwoTermSumClique.fibSet_sharp_nonvacuous",
-      "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10",
-      "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10_ne_13",
-      "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10",
-      "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10_ne_13",
-      "ZeckendorfTwoTermSumClique.sanity_maxFibLe_zero",
-      "ZeckendorfTwoTermSumClique.sanity_zeckWeight_zero",
-      "ZeckendorfTwoTermSumClique.sanity_zeckWeight_11",
-      "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12",
-      "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12_ne_two",
-      "ZeckendorfTwoTermSumClique.sanity_isZeckTwoSumClique_k8_nonfib",
-      "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_weight3",
-      "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_oob"
-    ],
-    "nonvacuous_witnesses": 2,
-    "positive_tests": 7,
-    "negative_tests": 5,
-    "errors": []
-  },
-  "declarations_verified": 68,
-  "axioms_stdout_sha256": "cfaa8fc73f79f82f4a7d2175d2454fc8291ee710c04f176707a98a344da35a1b",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -718,6 +161,7 @@
       "ZeckendorfTwoTermSumClique.fibSumClique_card_le": "∀ (k : Nat),   instLENat.le 8 k →     ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsFibSumClique k S → instLENat.le S.card (instHSub.hSub k 1)",
       "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "∀ (k : Nat),   instLENat.le 8 k →     ∀ (S : Finset Nat), ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S → instLENat.le S.card (instHSub.hSub k 1)"
     },
+    "verify_axiom_queries_count": 68,
     "trusted_definition_surface": [
       "ZeckendorfTwoTermSumClique.IsFibSum (ZeckendorfTwoTermSumClique.Main)",
       "ZeckendorfTwoTermSumClique.IsFibSumClique (ZeckendorfTwoTermSumClique.Main)",
@@ -752,7 +196,9 @@
       "ZeckendorfTwoTermSumClique.zeckWeight._proof_1 (ZeckendorfTwoTermSumClique.Defs)"
     ],
     "custom_definition_count": 31,
-    "spec_comparator_checked": 8,
+    "spec_comparator_checked": 10,
+    "spec_comparator_theorems_checked": 3,
+    "spec_comparator_definitions_checked": 7,
     "spec_mismatches": []
   },
   "kernel_fidelity": {
@@ -773,6 +219,11 @@
       "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": 4,
       "ZeckendorfTwoTermSumClique.fibSet_sharp": 2,
       "ZeckendorfTwoTermSumClique.k7_exceeds_bound": 0
+    },
+    "witness_coverage": {
+      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "required",
+      "ZeckendorfTwoTermSumClique.fibSet_sharp": "required",
+      "ZeckendorfTwoTermSumClique.k7_exceeds_bound": "inapplicable"
     },
     "nonvacuity": {
       "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound": "∃ (k : ℕ) (_ : 8 ≤ k) (S : Finset ℕ) (_ : ZeckendorfTwoTermSumClique.IsZeckTwoSumClique k S), True",
@@ -1025,6 +476,580 @@
         "name": "ZeckendorfTwoTermSumClique.sanity_isZeckTwoSumClique_k8_nonfib",
         "statement": "ZeckendorfTwoTermSumClique.IsZeckTwoSumClique 8 {0, 1, 3, 5, 8, 10, 13}"
       }
-    ]
+    ],
+    "definition_tests": {
+      "affirmative": [
+        "ZeckendorfTwoTermSumClique.sanity_isZeckTwoSumClique_k8_nonfib",
+        "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10",
+        "ZeckendorfTwoTermSumClique.sanity_maxFibLe_zero",
+        "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10",
+        "ZeckendorfTwoTermSumClique.sanity_zeckWeight_11",
+        "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12",
+        "ZeckendorfTwoTermSumClique.sanity_zeckWeight_zero"
+      ],
+      "negative": [
+        "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10_ne_13",
+        "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10_ne_13",
+        "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_oob",
+        "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_weight3",
+        "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12_ne_two"
+      ]
+    }
+  },
+  "target": "ZeckendorfTwoTermSumClique",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "ZeckendorfTwoTermSumClique/Sanity.lean",
+  "source_files": 11,
+  "sources_sha256": "3dd362e3d1f35c0ef6c2603637614ac1a4ed116df0c0f7b81ed8f51dcdcd1a21",
+  "per_file_sha256": {
+    "ZeckendorfTwoTermSumClique.lean": "40f47e70d6ce6d571539d8848ee7e00e5a60f95394b0c189df7d208e147934ef",
+    "ZeckendorfTwoTermSumClique/Defs.lean": "6377033cce8959397709ba710456f65d96bb9d6043b95f2d12b3424b6d4ac141",
+    "ZeckendorfTwoTermSumClique/M001.lean": "1be194b1ff177b63f9460ffdb47df55b76338bd9a45568dffcf388626418ac4c",
+    "ZeckendorfTwoTermSumClique/M002.lean": "cc092c12faed652b005ae4787150a196d8c966198e1f9a56e8e8ab56f4cf45ce",
+    "ZeckendorfTwoTermSumClique/M003.lean": "085869784ffff8da10370bf9239ae3110bddf951f983eb6368daf91c3d3c81b5",
+    "ZeckendorfTwoTermSumClique/M004.lean": "d3224f5d88775182439cd7923bc445fb33a23bb93b9cf9e406d4afb215c5ad15",
+    "ZeckendorfTwoTermSumClique/M005.lean": "1b3413edac9721575ecf677768301384321b91ab306fa1d8b62f22396e17ebce",
+    "ZeckendorfTwoTermSumClique/M006.lean": "22e20f340d7aa564f1bfca9999ccedaeb36b03105e4be86fc10bf9cbaa725789",
+    "ZeckendorfTwoTermSumClique/Main.lean": "6f6e5ba93dfe90da77ba6bb3bd36156f0837f7d75b210991620caca46a5a1ef8",
+    "ZeckendorfTwoTermSumClique/Sanity.lean": "152f60f13201718fc7976ecf5c8f2060d0ec7cbd9db637e7e96ac0cb42455a86",
+    "ZeckendorfTwoTermSumClique/Verify.lean": "5bd5c139e26cc83390b90d8d7e95cd3f84270e670b83183cc8dfb4bb4112e9ae"
+  },
+  "inputs_sha256": {
+    "ZeckendorfTwoTermSumClique/Verify.lean": "5bd5c139e26cc83390b90d8d7e95cd3f84270e670b83183cc8dfb4bb4112e9ae",
+    "ZeckendorfTwoTermSumClique.lean": "40f47e70d6ce6d571539d8848ee7e00e5a60f95394b0c189df7d208e147934ef",
+    "ZeckendorfTwoTermSumClique/Defs.lean": "6377033cce8959397709ba710456f65d96bb9d6043b95f2d12b3424b6d4ac141",
+    "ZeckendorfTwoTermSumClique/M001.lean": "1be194b1ff177b63f9460ffdb47df55b76338bd9a45568dffcf388626418ac4c",
+    "ZeckendorfTwoTermSumClique/M002.lean": "cc092c12faed652b005ae4787150a196d8c966198e1f9a56e8e8ab56f4cf45ce",
+    "ZeckendorfTwoTermSumClique/M003.lean": "085869784ffff8da10370bf9239ae3110bddf951f983eb6368daf91c3d3c81b5",
+    "ZeckendorfTwoTermSumClique/M004.lean": "d3224f5d88775182439cd7923bc445fb33a23bb93b9cf9e406d4afb215c5ad15",
+    "ZeckendorfTwoTermSumClique/M005.lean": "1b3413edac9721575ecf677768301384321b91ab306fa1d8b62f22396e17ebce",
+    "ZeckendorfTwoTermSumClique/M006.lean": "22e20f340d7aa564f1bfca9999ccedaeb36b03105e4be86fc10bf9cbaa725789",
+    "ZeckendorfTwoTermSumClique/Main.lean": "6f6e5ba93dfe90da77ba6bb3bd36156f0837f7d75b210991620caca46a5a1ef8",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "2f2c28521b8c788895288b93cd58d3f2d0587c89959a4dcd2a24f06cd1dc4541"
+  },
+  "per_file_code_signatures": {
+    "ZeckendorfTwoTermSumClique.lean": {
+      "code_sha256": "a6d1aa5fa7a4a73d0e168c3cbed91efbf839eb6471674f2ecd8b3430caddba9b",
+      "code_lines": 9,
+      "doc_slots": [],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/Defs.lean": {
+      "code_sha256": "17461de2c405c64b5769d767bf5096a99fa7f343c969af24144a53b91adf871b",
+      "code_lines": 232,
+      "doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ],
+        [
+          188,
+          false,
+          "decl_doc"
+        ],
+        [
+          199,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          216,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/M001.lean": {
+      "code_sha256": "0e6e24b0faa2129858f495e783a6945e04578d57f04866bdbb76974a51fc0125",
+      "code_lines": 38,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/M002.lean": {
+      "code_sha256": "6f0f32340e4965d1c6534d01f87f29df43407abdf40dc79073018ea9591368cc",
+      "code_lines": 86,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/M003.lean": {
+      "code_sha256": "0b4b4547201c950a3adb9176555670ec6d7e98e39976dd0cda9d8e90b479c553",
+      "code_lines": 106,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/M004.lean": {
+      "code_sha256": "48d4b242f1135976495e9731ea2156d2640196d331a5d4ee761b8840a6db57bf",
+      "code_lines": 117,
+      "doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/M005.lean": {
+      "code_sha256": "503f2a4ca9bf0f23ab5e9c6bbb1adb88642fbf41d828a4e90c9855183f10aa62",
+      "code_lines": 81,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/M006.lean": {
+      "code_sha256": "99bf9807a429757333319fd53e7a33e785749bf2f2ae7c19c680fced86669a32",
+      "code_lines": 132,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          64,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          86,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/Main.lean": {
+      "code_sha256": "6a33e01591a9051c677f224f553236cd02e8df9e081a4e0b4601c1b6446e8e57",
+      "code_lines": 254,
+      "doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          13,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          47,
+          false,
+          "decl_doc"
+        ],
+        [
+          55,
+          false,
+          "decl_doc"
+        ],
+        [
+          134,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          175,
+          false,
+          "decl_doc"
+        ],
+        [
+          203,
+          false,
+          "decl_doc"
+        ],
+        [
+          211,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          222,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/Sanity.lean": {
+      "code_sha256": "e7f1499470756b4c79abdcbe7ec9394c4a56ce52d48d57d39b908d482dc42625",
+      "code_lines": 65,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          37,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          58,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "ZeckendorfTwoTermSumClique/Verify.lean": {
+      "code_sha256": "e5fd9d27d474cb71d44e6fd9750fe326bab6e02c21f17f17a9cbaf8d9146b27b",
+      "code_lines": 70,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "2f2c28521b8c788895288b93cd58d3f2d0587c89959a4dcd2a24f06cd1dc4541",
+    "lakefile.toml": "7a2479208e2904f8d95285345c9c96220c7743d6343df30a38da8a52e4d7e394"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "ZeckendorfTwoTermSumClique.zeckendorf_two_term_sum_clique_bound_nonvacuous",
+      "ZeckendorfTwoTermSumClique.sanity_zeckWeight_11",
+      "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10",
+      "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_oob",
+      "ZeckendorfTwoTermSumClique.fibSet_sharp_nonvacuous",
+      "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10_ne_13",
+      "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12_ne_two",
+      "ZeckendorfTwoTermSumClique.sanity_not_isZeckTwoSumClique_weight3",
+      "ZeckendorfTwoTermSumClique.sanity_zeckWeight_zero",
+      "ZeckendorfTwoTermSumClique.sanity_maxFibLoop_eval_10",
+      "ZeckendorfTwoTermSumClique.sanity_maxFibLe_10_ne_13",
+      "ZeckendorfTwoTermSumClique.sanity_maxFibLe_zero",
+      "ZeckendorfTwoTermSumClique.sanity_zeckWeight_12",
+      "ZeckendorfTwoTermSumClique.sanity_isZeckTwoSumClique_k8_nonfib"
+    ],
+    "nonvacuous_witnesses": 2,
+    "positive_tests": 7,
+    "negative_tests": 5,
+    "errors": []
   }
 }

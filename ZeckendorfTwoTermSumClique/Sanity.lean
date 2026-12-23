@@ -8,7 +8,6 @@ module
 
 public import ZeckendorfTwoTermSumClique
 
-import Mathlib.Tactic
 
 /-!
 # Hypothesis-Satisfiability Witnesses and Definition Tests (`ZeckendorfTwoTermSumClique.Sanity`)

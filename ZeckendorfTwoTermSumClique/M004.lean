@@ -9,7 +9,8 @@ module
 public import ZeckendorfTwoTermSumClique.Defs
 public import ZeckendorfTwoTermSumClique.M003
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Conv
+import Mathlib.Tactic.Set
 
 /-!
 # Sporadic Common Neighbours of Two Top-Layer Vertices (`M004`)

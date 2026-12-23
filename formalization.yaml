@@ -211,10 +211,9 @@ fidelity:
   divergences: "maxFibLe n := maxFibLoop n 1 1 computes the largest Fibonacci number <= n for every n >= 1 (proved in maxFibLe_spec); at n = 0 it returns 1 as an unused totalization value because zeckWeight 0 = 0 branches on n = 0 before calling maxFibLe. Natural-number subtractions k - 1 in zeckendorf_two_term_sum_clique_bound and fibSet_sharp are guarded by 8 <= k and 2 <= k, and n - maxFibLe n in zeckWeight is evaluated only for n != 0 where 1 <= maxFibLe n <= n. Both sharpness theorems are existential in Challenge.lean, with explicit witnesses {0, F_2, ..., F_{k-1}} and {0, 1, 2, 4, 6, 7, 9} inside Defs.lean."
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "AI systems (automated statement-fidelity assessment)"
-  notes: "Mechanically verified by a full-kernel Lean 4.35.0 build (3 of 3 compared theorems in Solution.lean / comparator.json, 68 public library theorems in ZeckendorfTwoTermSumClique/Verify.lean, 14 witness and definition tests in ZeckendorfTwoTermSumClique/Sanity.lean, zero sorry outside Challenge.lean's 3 specification placeholders, zero native_decide, standard axioms only). An automated statement-fidelity assessment recorded in ZeckendorfTwoTermSumClique/fidelity.json (which does not identify the model families that ran it) examined all 3 formal theorem statements, all 4 Trusted Definition Surface definitions (maxFibLoop, maxFibLe, zeckWeight, IsZeckTwoSumClique), all 5 natural-subtraction footgun entries, and both hypothesis-satisfiability witnesses (with k7_exceeds_bound zero-binder), confirming 3 of 3 exact claims with 0 blocking reds and 1 disclosed totalization qualification on maxFibLe at n = 0. No human mathematician has yet refereed the proof."
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ZeckendorfTwoTermSumClique"

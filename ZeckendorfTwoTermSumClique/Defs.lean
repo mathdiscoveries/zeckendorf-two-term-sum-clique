@@ -10,7 +10,8 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Nat.Fib.Basic
 
 import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
+import Mathlib.Tactic.SplitIfs
 
 /-!
 # Core Definitions and Sharpness Lemmas (`ZeckendorfTwoTermSumClique.Defs`)
@@ -43,23 +44,29 @@ def zeckWeight (n : ℕ) : ℕ :=
   if n = 0 then 0 else 1 + zeckWeight (n - maxFibLe n)
 termination_by n
 decreasing_by
-  refine (fun haux : ∀ fuel a b, n + 1 - b ≤ fuel → 0 < a → 0 < b → 0 < maxFibLoop n a b => ?_) ?_
-  · have hpos : 0 < maxFibLe n :=
-      haux (n + 1) 1 1 (Nat.sub_le (n + 1) 1) Nat.zero_lt_one Nat.zero_lt_one
-    omega
-  · intro fuel; induction fuel with
-    | zero =>
-      intro a b hle ha _; unfold maxFibLoop
-      by_cases h : b ≤ n ∧ 0 < a
-      · omega
-      · simp only [if_neg h]; exact ha
-    | succ fuel ih =>
-      intro a b hle ha hb; unfold maxFibLoop
-      by_cases h : b ≤ n ∧ 0 < a
-      · simp only [if_pos h]
-        suffices h1 : n + 1 - (a + b) ≤ fuel from ih b (a + b) h1 hb (Nat.add_pos_left ha b)
-        omega
-      · simp only [if_neg h]; exact ha
+  -- `step` is the equation of `maxFibLoop`, taken from the fixpoint operator that defines it.
+  refine (fun step : ∀ a b, maxFibLoop n a b =
+    if b ≤ n ∧ 0 < a then maxFibLoop n b (a + b) else a => ?_) ?_
+  · refine (fun haux : ∀ fuel a b, n + 1 - b ≤ fuel → 0 < a → 0 < b → 0 < maxFibLoop n a b => ?_) ?_
+    · have hpos : 0 < maxFibLe n :=
+        haux (n + 1) 1 1 (Nat.sub_le (n + 1) 1) Nat.zero_lt_one Nat.zero_lt_one
+      omega
+    · intro fuel; induction fuel with
+      | zero =>
+        intro a b hle ha _; rw [step]
+        by_cases h : b ≤ n ∧ 0 < a
+        · omega
+        · rw [ite_eq_right h]; exact ha
+      | succ fuel ih =>
+        intro a b hle ha hb; rw [step]
+        by_cases h : b ≤ n ∧ 0 < a
+        · rw [ite_eq_left h]
+          suffices h1 : n + 1 - (a + b) ≤ fuel from ih b (a + b) h1 hb (Nat.add_pos_left ha b)
+          omega
+        · rw [ite_eq_right h]; exact ha
+  · intro a b
+    delta maxFibLoop maxFibLoop._unary
+    exact WellFounded.Nat.fix_eq _ _ _
 
 /-- A finite subset `S ⊆ {0, ..., F_k - 1}` whose pairwise distinct sums have Zeckendorf weight `≤ 2`. -/
 def IsZeckTwoSumClique (k : ℕ) (S : Finset ℕ) : Prop :=

@@ -8,7 +8,7 @@ module
 
 public import ZeckendorfTwoTermSumClique.Defs
 
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
 
 /-!
 # Proper `(K - 1)`-Colourings of the `Fib + Fib` Sum Graph at Levels `9 ≤ K ≤ 12` (`M006`)

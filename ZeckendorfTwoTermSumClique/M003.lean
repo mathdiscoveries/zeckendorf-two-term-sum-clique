@@ -8,7 +8,7 @@ module
 
 public import ZeckendorfTwoTermSumClique.Defs
 
-import Mathlib.Tactic
+import Mathlib.Tactic.ByContra
 
 /-!
 # Fibonacci Value and Difference Lemmas (`M003`)

@@ -9,7 +9,6 @@ module
 public import ZeckendorfTwoTermSumClique.Defs
 public import ZeckendorfTwoTermSumClique.M003
 
-import Mathlib.Tactic
 
 /-!
 # Regular Common Neighbours with a Prescribed Upper Low Summand (`M005`)
