@@ -156,6 +156,15 @@ sources:
     relationship: background
     author_endorsement: n/a
     note: "arXiv:1811.10503 (2018; Zbl 1478.05006). Matchings in weight-1 power-of-2 sum graphs (abstract only, full text unread)."
+  - title: "Maximizing the number of integer pairs summing to powers of 2 via graph labeling and solving restricted systems of linear (in)equations"
+    authors:
+      - "Max A. Alekseyev"
+    id: "https://arxiv.org/abs/2303.02872"
+    type: paper
+    location: "https://arxiv.org/abs/2303.02872"
+    relationship: background
+    author_endorsement: n/a
+    note: "arXiv:2303.02872 (2023; J. Comput. System Sci. 2025). The most pairs with a power-of-2 sum in a set of n integers (abstract only, full text unread)."
   - title: "The cardinality of a set containing the pairwise sums of a fixed number of integers"
     authors:
       - "Wouter van Doorn"

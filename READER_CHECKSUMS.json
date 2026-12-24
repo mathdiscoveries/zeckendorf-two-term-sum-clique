@@ -53,18 +53,18 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "240f7ea71bf4736e06826d6db7011f1ab7bb15417bbe43f8700d45d3c2e89b4d",
-      "source_lines": 226,
-      "reader_sha256": "0047f0226f0b0300b63f0e0e3d83d145ea968ce3c3e04605fc9c1f0c68db0b7b",
-      "reader_lines": 226,
+      "source_sha256": "c4e10aa01662d29788c948b54c8eca6814bb0d6a4785dc8fe0d724770159b477",
+      "source_lines": 235,
+      "reader_sha256": "486631a94dc10d6ebb5608c40e3ee58f743b6eeca015ca0b2073b09a0a1a30fb",
+      "reader_lines": 235,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "sources/litsearch.md",
-      "source_sha256": "489a8659fb5169bc23a7296619abe11b990382ac6cda6759915df91b4de2cdf8",
-      "source_lines": 290,
-      "reader_sha256": "fc35d902d480d22a2ea6e41dc8306b0c4510d395924775f2218335958bad1cb9",
-      "reader_lines": 290,
+      "source_sha256": "de1cd3f6b3477db534eb86fb4e54714fafd882516a4843cb5549d4eb2e790001",
+      "source_lines": 298,
+      "reader_sha256": "3ac5faa5b9ed4c2f926d641ae869191913c2b42a2f67ecacaa8475c1cf650329",
+      "reader_lines": 300,
       "summary": "standalone reader metadata export; reader prose normalized"
     }
   ]
