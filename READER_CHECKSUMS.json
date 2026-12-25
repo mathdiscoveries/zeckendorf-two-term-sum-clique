@@ -28,14 +28,6 @@
       ]
     },
     {
-      "path": "ZeckendorfTwoTermSumClique/fidelity-packet-record.json",
-      "source_sha256": "69a0027c003b38c65f3ea8b058723d72e7554e88dad2a4391939a915c94fede5",
-      "source_lines": 63,
-      "reader_sha256": "174f17e51a948ae693a557b1bed06713ca1c798d56ed347ba527c101fd22f7d3",
-      "reader_lines": 58,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "ZeckendorfTwoTermSumClique/fidelity.json",
       "source_sha256": "8871268ed14c432c8412913896bc8b8925e76f2cd9b3d524802f2820faa71b06",
       "source_lines": 101,
@@ -58,14 +50,6 @@
       "reader_sha256": "486631a94dc10d6ebb5608c40e3ee58f743b6eeca015ca0b2073b09a0a1a30fb",
       "reader_lines": 235,
       "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "sources/litsearch.md",
-      "source_sha256": "de1cd3f6b3477db534eb86fb4e54714fafd882516a4843cb5549d4eb2e790001",
-      "source_lines": 298,
-      "reader_sha256": "3ac5faa5b9ed4c2f926d641ae869191913c2b42a2f67ecacaa8475c1cf650329",
-      "reader_lines": 300,
-      "summary": "standalone reader metadata export; reader prose normalized"
     }
   ]
 }
