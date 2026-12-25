@@ -97,6 +97,11 @@
       "resource_type": "publication-article"
     },
     {
+      "identifier": "https://arxiv.org/abs/2303.02872",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
       "identifier": "https://arxiv.org/abs/2605.00040",
       "relation": "references",
       "resource_type": "publication-article"

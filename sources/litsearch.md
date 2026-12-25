@@ -2,7 +2,7 @@
 
 > This package omits the external scripts described here.
 
-Claim: For every k >= 8 and every set S of integers in {0, ..., F_k - 1} (F_k the k-th Fibonacci number, F_2 = 1, F_3 = 2) such that a + b has Zeckendorf weight at most 2 (a + b is 0, a Fibonacci number or a sum of two Fibonacci numbers; Zeckendorf weight = OEIS A007895) for all distinct a, b in S, one has |S| <= k - 1; the bound is attained by {0, F_2, ..., F_{k-1}}, and fails for k = 5, 6, 7 (maximum sizes 5, 7, 7). Proof: any two elements of S in [F_{k-1}, F_k) have at most 6 common neighbours below F_k, then induction on k from an exhaustive base case k = 8.
+Claim: For every k >= 8 and every set S of integers in {0, ..., F_k - 1} (F_k the k-th Fibonacci number, F_2 = 1, F_3 = 2) such that a + b has Zeckendorf weight at most 2 (a + b is 0, a Fibonacci number or a sum of two Fibonacci numbers; Zeckendorf weight = OEIS A007895) for all distinct a, b in S, one has |S| <= k - 1; the bound is attained by {0, F_2, ..., F_{k-1}}, and fails for k = 5, 6, 7 (maximum sizes 5, 7, 7). Proof: explicit proper (k - 1)-colourings settle 8 <= k <= 12; for larger k, induction on k, where two elements of S in [F_{k-1}, F_k) have at most 10 common neighbours below F_k, so |S| <= 12.
 Pod: zr-zr01; role: scout-advisor.
 Written with the external script (the literature-search skill).
 
