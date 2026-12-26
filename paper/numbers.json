@@ -1,0 +1,112 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "weight_two_matches_sumset",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bound_holds_k8_to_k13",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bound_fails_k5_k6_k7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "colouring_k8_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "colouring_k9_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "colouring_k10_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "colouring_k11_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "colouring_k12_proper",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness7_clique",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "witness7_range",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "col_k10": "0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 7, 0, 6, 6, 2, 3, 2, 1, 6, 5, 7, 3, 2, 3, 5, 1, 1, 0, 3, 7, 0, 6, 0, 8, 6, 2, 3, 0, 5, 4, 4, 4, 3, 2, 3, 4, 1, 1, 0, 0, 1, 1, 1, 5",
+    "col_k11": "0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 7, 0, 6, 6, 2, 8, 7, 1, 0, 5, 7, 3, 4, 3, 5, 1, 1, 2, 3, 8, 0, 6, 0, 8, 6, 2, 3, 2, 2, 3, 4, 3, 3, 2, 3, 4, 1, 1, 2, 7, 1, 0, 0, 0, 9, 3, 2, 3, 5, 2, 6, 0, 4, 3, 0, 6, 0, 2, 1, 2, 3, 6, 2, 0, 4, 4, 3, 4, 3, 4, 1, 1, 2, 3, 1, 0, 1, 0",
+    "col_k12": "0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 7, 0, 6, 6, 2, 8, 7, 1, 0, 5, 7, 3, 4, 3, 5, 1, 1, 2, 3, 8, 0, 6, 0, 8, 6, 2, 3, 2, 2, 3, 4, 3, 3, 2, 3, 4, 1, 1, 2, 7, 1, 0, 0, 0, 9, 3, 2, 3, 5, 2, 6, 0, 4, 3, 0, 6, 0, 2, 1, 2, 6, 6, 2, 0, 4, 3, 3, 4, 3, 4, 1, 1, 2, 3, 1, 0, 6, 0, 10, 6, 2, 3, 2, 2, 3, 4, 3, 3, 2, 5, 0, 5, 6, 2, 6, 0, 1, 0, 0, 4, 1, 1, 3, 5, 1, 1, 0, 4, 3, 0, 6, 0, 2, 6, 2, 3, 4, 2, 3, 4, 0, 1, 1, 3, 4, 1, 1, 2, 0, 1, 0, 0, 0",
+    "col_k8": "0, 6, 5, 4, 3, 2, 1, 2, 3, 4, 5, 6, 2, 1, 1, 5, 6, 0, 5, 1, 2",
+    "col_k9": "0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 5, 6, 6, 2, 1, 0, 2, 6, 5, 7, 3, 2, 3, 7, 5, 6, 0, 1, 1, 0, 1, 0",
+    "mk_list": "2, 3, 5, 7, 7, 7, 8, 9, 10, 11, 12",
+    "wit7_sums": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16"
+  },
+  "values": {
+    "common_max_k9_to_k13": {
+      "auxiliary": false,
+      "key": "common_max_k9_to_k13",
+      "note": "largest common-neighbour count of top-layer pairs",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "kmax_checked": {
+      "auxiliary": false,
+      "key": "kmax_checked",
+      "note": "largest k checked exhaustively",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "maxclique_k5": {
+      "auxiliary": false,
+      "key": "maxclique_k5",
+      "note": "M(5)",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "maxclique_k6": {
+      "auxiliary": false,
+      "key": "maxclique_k6",
+      "note": "M(6)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "maxclique_k7": {
+      "auxiliary": false,
+      "key": "maxclique_k7",
+      "note": "M(7)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    }
+  }
+}
